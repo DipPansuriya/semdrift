@@ -2,14 +2,16 @@
 
 Polyglot Semantic Contract Drift Benchmark and CI Detector.
 
-**Status: public development; first release in preparation.** A seeded Kotlin -> Python/PyTorch ->
+**Status: v0.1.0 released.** A seeded Kotlin -> Python/PyTorch ->
 TypeScript system, fifty fault specifications, a Python semantic profiler/scorer,
 and inline HTTP injection/capture proxies are implemented. The evaluation harness
 compares two OpenAPI payload-validation baselines with SemDrift and runs a
 twenty-seed benign sweep. Apache-2.0 licensing, citation metadata, an installable
 Python distribution and a severity-gated GitHub Action are included.
 Source: [DipPansuriya/semdrift](https://github.com/DipPansuriya/semdrift).
-PyPI publication and Zenodo deposition are pending.
+[PyPI](https://pypi.org/project/semdrift-contracts/0.1.0/) |
+[GitHub release](https://github.com/DipPansuriya/semdrift/releases/tag/v0.1.0) |
+[Zenodo DOI: 10.5281/zenodo.24918729](https://doi.org/10.5281/zenodo.24918729)
 
 - [Fault model and implemented 50-scenario taxonomy](docs/fault-model.md)
 - [Fault catalog schema](benchmark/schema/fault-catalog.schema.json)
@@ -27,12 +29,12 @@ PyPI publication and Zenodo deposition are pending.
 
 The distribution is **`semdrift-contracts`**; the import and command are
 **`semdrift`**. The PyPI name `semdrift` belongs to an unrelated project.
-Until publication, install from this checkout using Python 3.11-3.13
-(3.12 recommended):
+Install with `pip install semdrift-contracts` using Python 3.11-3.13
+(3.12 recommended). From a checkout, the deterministic quickstart is:
 
 ```sh
 python3.12 -m venv detector/engine-py/.venv
-detector/engine-py/.venv/bin/python -m pip install ./detector/engine-py
+detector/engine-py/.venv/bin/python -m pip install semdrift-contracts==0.1.0
 detector/engine-py/.venv/bin/python examples/make_traces.py --output-dir artifacts/quickstart
 detector/engine-py/.venv/bin/semdrift fit artifacts/quickstart/baseline.jsonl \
   --output artifacts/quickstart/profile.json
@@ -45,7 +47,7 @@ The clean example exits 0. Replace `candidate-clean.jsonl` with
 `candidate-high.jsonl` to exercise a blocking drift (exit 1).
 Invalid/inconclusive input exits 2, never a clean pass. The CLI defaults to
 blocking medium and high findings; `--fail-on high` matches the Action default.
-After a public release, installation will be `pip install semdrift-contracts`.
+For an editable source installation, use `pip install -e ./detector/engine-py`.
 
 ### GitHub Action
 
@@ -93,9 +95,16 @@ detector/engine-py/.venv/bin/python -m twine check artifacts/dist/*
 
 The quickstart tests execute the comparison shell step from `action.yml`,
 including clean, high/medium drift, invalid and inconclusive cases. They are
-local integration checks, not a claim of a hosted GitHub Actions run.
+local integration checks. The
+[v0.1.0 release workflow](https://github.com/DipPansuriya/semdrift/actions/runs/47769217267)
+also built and tested the distribution on GitHub before publishing to PyPI
+through Trusted Publishing. This is not a hosted benchmark or a standalone
+invocation of the complete composite Action.
 See [LICENSE](LICENSE) (Apache-2.0) and [CITATION.cff](CITATION.cff).
-The citation DOI placeholder stays commented out until Zenodo assigns a real DOI.
+The version-specific software DOI is
+[10.5281/zenodo.24918729](https://doi.org/10.5281/zenodo.24918729).
+The archived tag predates DOI assignment; citation and manuscript updates are
+subsequent commits on `main`, without moving the release tag.
 
 ## Run the three services
 
@@ -285,13 +294,13 @@ mkdir -p artifacts/paper
 The locally verified PDF is `artifacts/paper/semdrift_paper.pdf`: four pages
 including six references. Table rows are checked against the recorded CSVs.
 The draft explicitly distinguishes benchmark any-drift decisions from the
-Action's later high-severity gate. It distinguishes public source availability
-from pending package/archival releases and claims no hosted Actions execution.
+Action's later high-severity gate. It links the published package and software
+archive, while distinguishing hosted packaging checks from the local benchmark.
 The final venue CFP, anonymity rules, and artifact
 availability requirements still need checking before submission.
 
-Kind, package/release publication, and Zenodo deposition remain
-deferred. There are no held-out publication results or DOI yet.
+Kind, held-out production evaluation, and peer-reviewed publication remain
+deferred. The Zenodo DOI identifies the software release, not an accepted paper.
 
 Base image tags and direct dependency versions are pinned; Node has a lockfile.
 Full transitive locks and image digests are still required for the release

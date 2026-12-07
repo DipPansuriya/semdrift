@@ -10,7 +10,7 @@ service-specific schemas. It is not a capture proxy or a live injector.
 
 ## Install and run
 
-For a published release, install from PyPI:
+Install the published release from PyPI:
 
 ```sh
 python -m pip install semdrift-contracts
@@ -82,9 +82,10 @@ use separate jobs or a matrix for multiple boundaries.
 ## License and citation
 
 Apache-2.0. The source distribution and wheel include the full license.
-The repository-root `CITATION.cff` contains software citation metadata; its DOI
-placeholder is commented out until a real Zenodo DOI is assigned. No DOI or
-publication is claimed.
+The repository-root `CITATION.cff` contains software citation metadata.
+Version 0.1.0 is archived at
+[doi:10.5281/zenodo.24918729](https://doi.org/10.5281/zenodo.24918729).
+The DOI identifies a software archive, not a peer-reviewed paper.
 
 ## Baseline-only inference
 

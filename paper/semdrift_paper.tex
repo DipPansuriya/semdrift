@@ -88,7 +88,7 @@ runtime capture and comparison pipeline; and a recorded comparison with two
 schema-validation strata. The objective is a reproducible engineering
 benchmark and CI diagnostic, not a new statistical test or a claim of
 state-of-the-art detection. This draft reports development evidence and
-explicitly retains misses, uncertainty, and incomplete release status.
+explicitly retains misses, uncertainty, and limitations of the released artifact.
 
 \section{Semantic Drift Taxonomy and Benchmark}
 \label{sec:taxonomy}
@@ -222,7 +222,9 @@ Packaging verification recorded 28 engine/Action/evaluation tests and
 24 catalog/replay/plan tests passing, including local execution of the
 comparison shell step read from \texttt{action.yml}. Wheel/source builds,
 fresh-environment installation, metadata validation, and source-distribution
-rebuilding passed. No hosted GitHub Actions execution is claimed.
+rebuilding passed. The subsequent release workflow also ran these tests on
+GitHub and published through PyPI Trusted Publishing. It did not run the live
+benchmark or independently invoke the full composite Action.
 The benchmark below counts any detected drift, including medium findings;
 its scores must not be interpreted as measured performance of the
 subsequently packaged high-only CI gate.
@@ -473,11 +475,13 @@ distribution name from the recorded \texttt{semdrift-engine} to
 The public repository is
 \url{https://github.com/DipPansuriya/semdrift}.
 Its README gives local installation, quickstart, Action, and benchmark
-commands. The PyPI-ready distribution \texttt{semdrift-contracts} has
-locally verified wheel/source artifacts; PyPI publication is pending.
-\texttt{CITATION.cff} retains a commented Zenodo DOI placeholder; no DOI has
-been assigned. Package release and archival deposition remain prerequisites
-for a citable artifact submission.
+commands. The distribution \texttt{semdrift-contracts} version 0.1.0 is published on
+PyPI. The tagged software release is archived at
+\url{https://doi.org/10.5281/zenodo.24918729}.
+\texttt{CITATION.cff} on the default branch records this version-specific DOI.
+The archived tag predates DOI assignment; the citation and manuscript updates
+are subsequent commits, not a rewritten release. This DOI identifies the
+software, not a peer-reviewed paper.
 
 \subsection{AI-assistance disclosure}
 \path{ai-usage.jsonl} records GitHub Copilot CLI assistance with taxonomy
