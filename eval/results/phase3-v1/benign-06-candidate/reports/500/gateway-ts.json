@@ -1,0 +1,2415 @@
+{
+  "version": "0.1",
+  "service": "gateway-ts",
+  "operation": "getQuote",
+  "baseline_samples": 500,
+  "candidate_samples": 500,
+  "baseline_sha256": "e297748fa3d0b304df54840e6e03f31ce3a8e213e68a3da65283898c5d4d8b31",
+  "candidate_sha256": "dbdfb5eb8021b1d07f56202ccfa56e4d924adda0a7eb1b56a41066d90e9e3435",
+  "status": "no_drift",
+  "correction": "holm",
+  "alpha": 0.01,
+  "hypotheses_tested": 128,
+  "findings": [],
+  "checks": [
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/audit_bucket"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/audit_bucket"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/audit_bucket"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/audit_bucket"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/audit_bucket"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/audit_bucket"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "text:A"
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/audit_bucket"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "unseen"
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/audit_bucket"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.472,
+        "candidate_rate": 0.53,
+        "rate_change": 0.05800000000000005,
+        "js_divergence": 0.0024279851531075693
+      },
+      "p_value": 0.0765285182717302,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "\"X\""
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/audit_bucket"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.528,
+        "candidate_rate": 0.47,
+        "rate_change": 0.05800000000000005,
+        "js_divergence": 0.0024279851531075693
+      },
+      "p_value": 0.0765285182717302,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "\"Y\""
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/audit_bucket"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0024279851531075693
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "unseen"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/latency_ms"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/latency_ms"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/latency_ms"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/latency_ms"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/latency_ms"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "numeric_distribution",
+      "paths": [
+        "/latency_ms"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.050000000000000044,
+        "wasserstein": 2.3898140000000003,
+        "normalized_wasserstein": 0.04154428113238706,
+        "variance_ratio": 0.9986848723911725,
+        "median_ratio": 1.011217017671266,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/coupon_code"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/coupon_code"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/coupon_code"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/coupon_code"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/coupon_code"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/created_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/created_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/created_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/created_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/created_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "timestamp_distribution",
+      "paths": [
+        "/order/created_at"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.03400000000000003,
+        "wasserstein": 9518.218,
+        "normalized_wasserstein": 0.015051457315515946,
+        "variance_ratio": 1.002638898021753,
+        "median_ratio": 1.0000095896689571,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "time_of_day_distribution",
+      "paths": [
+        "/order/created_at"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.05800000000000005,
+        "wasserstein": 1429.126,
+        "normalized_wasserstein": 0.0335909272534963,
+        "variance_ratio": 1.021854371752323,
+        "median_ratio": 1.0125509119886666,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/order/created_at"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "rfc3339:utc:seconds"
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/order/created_at"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "unseen"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/currency"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/currency"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/currency"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/currency"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/currency"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/order/currency"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "text:A"
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/order/currency"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "unseen"
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/order/currency"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "\"USD\""
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/order/currency"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "unseen"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/latency_ms"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/latency_ms"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/latency_ms"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/latency_ms"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/latency_ms"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "numeric_distribution",
+      "paths": [
+        "/order/latency_ms"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.050000000000000044,
+        "wasserstein": 2.3898140000000003,
+        "normalized_wasserstein": 0.04154428113238706,
+        "variance_ratio": 0.9986848723911725,
+        "median_ratio": 1.011217017671266,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/risk_score"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/risk_score"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/risk_score"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/risk_score"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/risk_score"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "numeric_distribution",
+      "paths": [
+        "/order/risk_score"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.03599999999999992,
+        "wasserstein": 0.004418214,
+        "normalized_wasserstein": 0.011883947495830868,
+        "variance_ratio": 1.0256467252231625,
+        "median_ratio": 0.9994170837562385,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/status"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/status"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/status"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/status"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/status"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/order/status"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "text:A"
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/order/status"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "unseen"
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/order/status"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.5,
+        "candidate_rate": 0.5,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "\"APPROVED\""
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/order/status"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.5,
+        "candidate_rate": 0.5,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "\"DECLINED\""
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/order/status"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "unseen"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/subtotal"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/subtotal"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/subtotal"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/subtotal"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/subtotal"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "numeric_distribution",
+      "paths": [
+        "/order/subtotal"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.040000000000000036,
+        "wasserstein": 30.66400000000001,
+        "normalized_wasserstein": 0.03517522225408662,
+        "variance_ratio": 0.9110833745344803,
+        "median_ratio": 1.0132182852946576,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/tax"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/tax"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/tax"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/tax"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/tax"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "numeric_distribution",
+      "paths": [
+        "/order/tax"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.030000000000000027,
+        "wasserstein": 3.148,
+        "normalized_wasserstein": 0.0344986301369863,
+        "variance_ratio": 0.9143165980788427,
+        "median_ratio": 1.0231362467866323,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/total"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/total"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/total"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/total"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/total"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "numeric_distribution",
+      "paths": [
+        "/order/total"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.05399999999999999,
+        "wasserstein": 34.40400000000001,
+        "normalized_wasserstein": 0.0348924949290061,
+        "variance_ratio": 0.9091737743934365,
+        "median_ratio": 1.019749270135669,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/updated_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/updated_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/updated_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/updated_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/order/updated_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "timestamp_distribution",
+      "paths": [
+        "/order/updated_at"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.03400000000000003,
+        "wasserstein": 9518.678,
+        "normalized_wasserstein": 0.01505239300266972,
+        "variance_ratio": 1.0026317363654886,
+        "median_ratio": 1.0000095865574958,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "time_of_day_distribution",
+      "paths": [
+        "/order/updated_at"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.05800000000000005,
+        "wasserstein": 1429.2939999999999,
+        "normalized_wasserstein": 0.03348723986247049,
+        "variance_ratio": 1.0227178812815567,
+        "median_ratio": 1.0102688945446499,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/order/updated_at"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "rfc3339:utc:seconds"
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/order/updated_at"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "unseen"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/lower_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/lower_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/lower_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/lower_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/lower_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "numeric_distribution",
+      "paths": [
+        "/prediction/lower_bound"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.05399999999999999,
+        "wasserstein": 1.1009280000000001,
+        "normalized_wasserstein": 0.0348924949290061,
+        "variance_ratio": 0.9091737743934368,
+        "median_ratio": 1.019749270135669,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/prediction"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/prediction"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/prediction"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/prediction"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/prediction"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "numeric_distribution",
+      "paths": [
+        "/prediction/prediction"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.05399999999999999,
+        "wasserstein": 1.3761600000000007,
+        "normalized_wasserstein": 0.034892494929006104,
+        "variance_ratio": 0.9091737743934368,
+        "median_ratio": 1.019749270135669,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/risk_score"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/risk_score"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/risk_score"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/risk_score"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/risk_score"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "numeric_distribution",
+      "paths": [
+        "/prediction/risk_score"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.03599999999999992,
+        "wasserstein": 0.004418214,
+        "normalized_wasserstein": 0.011883947495830868,
+        "variance_ratio": 1.0256467252231625,
+        "median_ratio": 0.9994170837562385,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/upper_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/upper_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/upper_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/upper_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/prediction/upper_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "numeric_distribution",
+      "paths": [
+        "/prediction/upper_bound"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "ks": 0.05399999999999999,
+        "wasserstein": 1.6513920000000004,
+        "normalized_wasserstein": 0.03489249492900608,
+        "variance_ratio": 0.9091737743934368,
+        "median_ratio": 1.0197492701356687,
+        "baseline_n": 500.0,
+        "candidate_n": 500.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": null
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/routing_bucket"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "missing"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/routing_bucket"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "null"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/routing_bucket"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "boolean"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/routing_bucket"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "number"
+    },
+    {
+      "rule": "presence_type_null_rate",
+      "paths": [
+        "/routing_bucket"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "string"
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/routing_bucket"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 1.0,
+        "candidate_rate": 1.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "text:A"
+    },
+    {
+      "rule": "string_pattern_rate",
+      "paths": [
+        "/routing_bucket"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "unseen"
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/routing_bucket"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.512,
+        "candidate_rate": 0.524,
+        "rate_change": 0.01200000000000001,
+        "js_divergence": 0.00010401135097036612
+      },
+      "p_value": 0.7516922144541827,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "\"A\""
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/routing_bucket"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.488,
+        "candidate_rate": 0.476,
+        "rate_change": 0.01200000000000001,
+        "js_divergence": 0.00010401135097036612
+      },
+      "p_value": 0.7516922144541827,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "\"B\""
+    },
+    {
+      "rule": "categorical_rate",
+      "paths": [
+        "/routing_bucket"
+      ],
+      "severity": "medium",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0,
+        "js_divergence": 0.00010401135097036612
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "unseen"
+    },
+    {
+      "rule": "conditional_numeric",
+      "paths": [
+        "/order/risk_score",
+        "/order/status"
+      ],
+      "severity": "high",
+      "statistics": {
+        "ks": 0.06800000000000006,
+        "wasserstein": 0.005071715999999998,
+        "normalized_wasserstein": 0.06649643046787414,
+        "variance_ratio": 0.8383334789169251,
+        "median_ratio": 0.983623695849399,
+        "baseline_n": 250.0,
+        "candidate_n": 250.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "\"APPROVED\""
+    },
+    {
+      "rule": "conditional_numeric",
+      "paths": [
+        "/order/risk_score",
+        "/order/status"
+      ],
+      "severity": "high",
+      "statistics": {
+        "ks": 0.07200000000000006,
+        "wasserstein": 0.0037647120000000034,
+        "normalized_wasserstein": 0.0694269670173627,
+        "variance_ratio": 1.039232927649621,
+        "median_ratio": 1.010754462941652,
+        "baseline_n": 250.0,
+        "candidate_n": 250.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "dkw_union_bound",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "\"DECLINED\""
+    },
+    {
+      "rule": "invariant_sum",
+      "paths": [
+        "/order/total",
+        "/order/subtotal",
+        "/order/tax"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "sum"
+    },
+    {
+      "rule": "invariant_ordered",
+      "paths": [
+        "/prediction/lower_bound",
+        "/prediction/prediction"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "ordered"
+    },
+    {
+      "rule": "invariant_ordered",
+      "paths": [
+        "/prediction/prediction",
+        "/prediction/upper_bound"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "ordered"
+    },
+    {
+      "rule": "invariant_time_ordered",
+      "paths": [
+        "/order/created_at",
+        "/order/updated_at"
+      ],
+      "severity": "high",
+      "statistics": {
+        "baseline_rate": 0.0,
+        "candidate_rate": 0.0,
+        "rate_change": 0.0
+      },
+      "p_value": 1.0,
+      "p_value_method": "fisher_exact",
+      "adjusted_p_value": 1.0,
+      "effect_pass": false,
+      "triggered": false,
+      "context": "time_ordered"
+    }
+  ],
+  "diagnostics": []
+}

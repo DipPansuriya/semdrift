@@ -1,0 +1,15 @@
+{
+  "docker": {
+    "Architecture": "aarch64",
+    "OSType": "linux",
+    "NCPU": 4,
+    "MemTotal": 8307179520,
+    "ServerVersion": "29.5.2"
+  },
+  "engine_host_platform": "macOS-26.7.3-arm64-arm-64bit",
+  "engine_host_logical_cpus": 14,
+  "services_and_proxies": "Docker Linux VM",
+  "statistical_engine": "Host Python process",
+  "host_is_shared": true,
+  "scheduling": "Sequential request pairs; no CPU pinning; no warmup removal"
+}

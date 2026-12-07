@@ -1,0 +1,25 @@
+{
+  "version": "0.1",
+  "target": {
+    "service": "ml-python",
+    "operation_id": "predict",
+    "response_status": 200
+  },
+  "mutations": [
+    {
+      "op": "scale",
+      "path": "/prediction",
+      "factor": 0.01
+    },
+    {
+      "op": "scale",
+      "path": "/lower_bound",
+      "factor": 0.01
+    },
+    {
+      "op": "scale",
+      "path": "/upper_bound",
+      "factor": 0.01
+    }
+  ]
+}

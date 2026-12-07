@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SemDrift fault catalog v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "faults"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "fixture_templates": {"type": "object", "additionalProperties": {"type": "object"}},
+    "faults": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/fault"}
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "pointer": {
+      "type": "string",
+      "pattern": "^/(?:[^~/\\r\\n]|~[01])+$",
+      "not": {"pattern": "[\\r\\n]"},
+      "description": "One nonempty RFC 6901 token; nested paths are outside v0.1."
+    },
+    "scalar": {"type": ["string", "number", "boolean", "null"]},
+    "target": {
+      "enum": [
+        {"service": "order-kotlin", "operation_id": "getOrder", "response_status": 200},
+        {"service": "ml-python", "operation_id": "predict", "response_status": 200},
+        {"service": "gateway-ts", "operation_id": "getQuote", "response_status": 200}
+      ]
+    },
+    "mutation": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path", "factor", "offset"],
+          "properties": {
+            "op": {"const": "affine"}, "path": {"$ref": "#/$defs/pointer"},
+            "factor": {"type": "number"}, "offset": {"type": "number"}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path", "decimals"],
+          "properties": {
+            "op": {"const": "round"}, "path": {"$ref": "#/$defs/pointer"},
+            "decimals": {"type": "integer", "minimum": 0, "maximum": 6}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path", "minimum", "maximum"],
+          "properties": {
+            "op": {"const": "clip"}, "path": {"$ref": "#/$defs/pointer"},
+            "minimum": {"type": "number"}, "maximum": {"type": "number"}
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["op", "path", "value", "key", "probability", "salt"],
+          "properties": {
+            "op": {"const": "sampled_set"}, "path": {"$ref": "#/$defs/pointer"},
+            "value": {"$ref": "#/$defs/scalar"}, "key": {"$ref": "#/$defs/pointer"},
+            "probability": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            "salt": {"type": "integer", "minimum": 0, "maximum": 2147483647}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "precision"],
+          "properties": {
+            "op": {"const": "truncate_timestamp"},
+            "path": {"$ref": "#/$defs/pointer"},
+            "precision": {"enum": ["day", "hour", "minute"]}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "seconds"],
+          "properties": {
+            "op": {"const": "shift_timestamp"},
+            "path": {"$ref": "#/$defs/pointer"},
+            "seconds": {"type": "integer", "not": {"const": 0}}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "factor"],
+          "properties": {
+            "op": {"const": "scale"},
+            "path": {"$ref": "#/$defs/pointer"},
+            "factor": {"type": "number", "not": {"enum": [0, 1]}}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "value"],
+          "properties": {
+            "op": {"const": "offset"},
+            "path": {"$ref": "#/$defs/pointer"},
+            "value": {"type": "number", "not": {"const": 0}}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "value"],
+          "properties": {
+            "op": {"const": "set"},
+            "path": {"$ref": "#/$defs/pointer"},
+            "value": {"$ref": "#/$defs/scalar"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "from"],
+          "properties": {
+            "op": {"const": "copy"},
+            "path": {"$ref": "#/$defs/pointer"},
+            "from": {"$ref": "#/$defs/pointer"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "mappings", "on_unmapped"],
+          "properties": {
+            "op": {"const": "map_values"},
+            "path": {"$ref": "#/$defs/pointer"},
+            "on_unmapped": {"const": "keep"},
+            "mappings": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["from", "to"],
+                "properties": {
+                  "from": {"$ref": "#/$defs/scalar"},
+                  "to": {"$ref": "#/$defs/scalar"}
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "format", "offset_minutes"],
+          "properties": {
+            "op": {"const": "reformat_timestamp"},
+            "path": {"$ref": "#/$defs/pointer"},
+            "format": {"enum": ["local_naive", "fixed_offset"]},
+            "offset_minutes": {"type": "integer", "minimum": -840, "maximum": 840}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "path", "format"],
+          "properties": {
+            "op": {"const": "reformat_timestamp"},
+            "path": {"$ref": "#/$defs/pointer"},
+            "format": {"enum": ["unix_ms_string", "date_only"]}
+          }
+        }
+      ]
+    },
+    "oracle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label", "expected_severity", "affected_paths",
+        "consumer_expectation", "required_evidence"
+      ],
+      "properties": {
+        "label": {"const": "semantic_drift"},
+        "expected_severity": {"enum": ["low", "medium", "high"]},
+        "affected_paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/pointer"}
+        },
+        "consumer_expectation": {"$ref": "#/$defs/text"},
+        "required_evidence": {
+          "enum": ["marginal", "conditional", "joint", "consumer_context"]
+        }
+      }
+    },
+    "fixture": {
+      "oneOf": [
+        {"$ref": "#/$defs/full_fixture"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["name", "base", "expected"],
+          "properties": {
+            "name": {"$ref": "#/$defs/text"}, "base": {"$ref": "#/$defs/text"},
+            "expected": {"type": "object"}
+          }
+        }
+      ]
+    },
+    "full_fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "baseline", "candidate"],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "baseline": {"type": "object", "minProperties": 1},
+        "candidate": {"type": "object", "minProperties": 1}
+      }
+    },
+    "fault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "category", "title", "target", "application",
+        "mutations", "oracle", "fixtures", "evaluation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^SD-(UNIT|TIME|DIST|ENUM|INV)-[0-9]{3}$",
+          "not": {"pattern": "[\\r\\n]"}
+        },
+        "category": {
+          "enum": [
+            "unit_scale", "temporal_format", "distribution_range",
+            "enum_nullability", "cross_field_invariant"
+          ]
+        },
+        "title": {"$ref": "#/$defs/text"},
+        "evaluation": {
+          "type": "object", "additionalProperties": false,
+          "required": ["stratum", "family", "strict"],
+          "properties": {
+            "stratum": {"enum": ["clear", "subtle", "observability_bound"]},
+            "family": {"$ref": "#/$defs/text"},
+            "strict": {"enum": ["passes", "rejects_changed_payloads"]},
+            "assumption": {"$ref": "#/$defs/text"}
+          }
+        },
+        "target": {"$ref": "#/$defs/target"},
+        "application": {"const": "all_matching_candidate_responses"},
+        "mutations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/mutation"}
+        },
+        "oracle": {"$ref": "#/$defs/oracle"},
+        "fixtures": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/fixture"}
+        }
+      }
+    }
+  }
+}

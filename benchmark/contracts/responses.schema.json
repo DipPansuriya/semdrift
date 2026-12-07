@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SemDrift v0.1 permissive response definitions",
+  "$defs": {
+    "order-kotlin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subtotal", "tax", "total", "currency", "created_at", "updated_at", "latency_ms", "risk_score", "status", "coupon_code"],
+      "properties": {
+        "subtotal": {"type": "number"},
+        "tax": {"type": "number"},
+        "total": {"type": "number"},
+        "currency": {"type": "string"},
+        "created_at": {"type": "string"},
+        "updated_at": {"type": "string"},
+        "latency_ms": {"type": "number"},
+        "risk_score": {"type": "number"},
+        "status": {"type": "string"},
+        "coupon_code": {"type": ["string", "null"]}
+      }
+    },
+    "ml-python": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["risk_score", "prediction", "lower_bound", "upper_bound"],
+      "properties": {
+        "risk_score": {"type": "number"},
+        "prediction": {"type": "number"},
+        "lower_bound": {"type": "number"},
+        "upper_bound": {"type": "number"}
+      }
+    },
+    "gateway-ts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["order", "prediction", "latency_ms"],
+      "properties": {
+        "order": {"$ref": "#/$defs/order-kotlin"},
+        "prediction": {"$ref": "#/$defs/ml-python"},
+        "latency_ms": {"type": "number"},
+        "routing_bucket": {"type": "string"},
+        "audit_bucket": {"type": "string"}
+      }
+    }
+  }
+}

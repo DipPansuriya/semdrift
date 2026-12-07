@@ -1,0 +1,51 @@
+name: SemDrift semantic contract check
+description: Compare baseline and candidate JSONL traces and fail on high-severity semantic drift.
+author: Dip Pansuriya
+branding:
+  icon: activity
+  color: purple
+inputs:
+  baseline:
+    description: Path to baseline JSONL traces for one service/operation boundary.
+    required: true
+  candidate:
+    description: Path to candidate JSONL traces for the same boundary.
+    required: true
+  fail-on:
+    description: Minimum blocking severity (high or medium); inconclusive input always fails.
+    required: false
+    default: high
+outputs:
+  report:
+    description: JSON report path, or empty if comparison could not run.
+    value: ${{ steps.compare.outputs.report }}
+  summary:
+    description: Markdown summary path, including errors and inconclusive results.
+    value: ${{ steps.compare.outputs.summary }}
+  status:
+    description: no_drift, drift, inconclusive, or error.
+    value: ${{ steps.compare.outputs.status }}
+  exit-code:
+    description: 0 for pass, 1 for blocking drift, 2 for invalid or inconclusive input.
+    value: ${{ steps.compare.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      with:
+        python-version: "3.12"
+    - name: Install bundled SemDrift engine
+      shell: bash
+      env:
+        SEMDRIFT_ACTION_PATH: ${{ github.action_path }}
+      run: python -I -m pip install --disable-pip-version-check "$SEMDRIFT_ACTION_PATH/detector/engine-py"
+    - name: Compare semantic profiles
+      id: compare
+      shell: bash
+      env:
+        SEMDRIFT_ACTION_PATH: ${{ github.action_path }}
+        SEMDRIFT_BASELINE: ${{ inputs.baseline }}
+        SEMDRIFT_CANDIDATE: ${{ inputs.candidate }}
+        SEMDRIFT_FAIL_ON: ${{ inputs.fail-on }}
+      run: python -I "$SEMDRIFT_ACTION_PATH/action/run.py"

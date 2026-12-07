@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SemDrift v0.1 strict response definitions",
+  "$defs": {
+    "order-kotlin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subtotal", "tax", "total", "currency", "created_at", "updated_at", "latency_ms", "risk_score", "status", "coupon_code"],
+      "properties": {
+        "subtotal": {"type": "number", "minimum": 0},
+        "tax": {"type": "number", "minimum": 0},
+        "total": {"type": "number", "minimum": 0},
+        "currency": {"type": "string", "enum": ["USD"]},
+        "created_at": {"type": "string", "format": "date-time"},
+        "updated_at": {"type": "string", "format": "date-time"},
+        "latency_ms": {"type": "number", "minimum": 0},
+        "risk_score": {"type": "number", "minimum": 0, "maximum": 1},
+        "status": {"type": "string", "enum": ["APPROVED", "DECLINED"]},
+        "coupon_code": {"type": ["string", "null"]}
+      }
+    },
+    "ml-python": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["risk_score", "prediction", "lower_bound", "upper_bound"],
+      "properties": {
+        "risk_score": {"type": "number", "minimum": 0, "maximum": 1},
+        "prediction": {"type": "number"},
+        "lower_bound": {"type": "number"},
+        "upper_bound": {"type": "number"}
+      }
+    },
+    "gateway-ts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["order", "prediction", "latency_ms"],
+      "properties": {
+        "order": {"$ref": "#/$defs/order-kotlin"},
+        "prediction": {"$ref": "#/$defs/ml-python"},
+        "latency_ms": {"type": "number", "minimum": 0},
+        "routing_bucket": {"type": "string", "enum": ["A", "B"]},
+        "audit_bucket": {"type": "string", "enum": ["X", "Y"]}
+      }
+    }
+  }
+}

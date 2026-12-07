@@ -1,0 +1,221 @@
+schema_version: "0.1"
+faults:
+  - id: SD-UNIT-001
+    evaluation: {stratum: clear, family: monetary_scale, strict: passes}
+    category: unit_scale
+    title: Monetary components switch from cents to dollars
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: scale, path: /subtotal, factor: 0.01}
+      - {op: scale, path: /tax, factor: 0.01}
+      - {op: scale, path: /total, factor: 0.01}
+    oracle:
+      label: semantic_drift
+      expected_severity: high
+      affected_paths: [/subtotal, /tax, /total]
+      consumer_expectation: Monetary values are USD cents; total equals subtotal plus tax.
+      required_evidence: marginal
+    fixtures:
+      - name: consistent-accounting-wrong-unit
+        baseline: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+        candidate: {subtotal: 25, tax: 2, total: 27, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+
+  - id: SD-UNIT-002
+    evaluation: {stratum: clear, family: latency_scale, strict: passes}
+    category: unit_scale
+    title: Gateway latency switches from milliseconds to seconds
+    target: {service: gateway-ts, operation_id: getQuote, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: scale, path: /latency_ms, factor: 0.001}
+    oracle:
+      label: semantic_drift
+      expected_severity: medium
+      affected_paths: [/latency_ms]
+      consumer_expectation: latency_ms remains elapsed milliseconds for the same workload.
+      required_evidence: marginal
+    fixtures:
+      - name: one-hundred-forty-ms
+        baseline:
+          order: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+          prediction: {risk_score: 0.3, prediction: 108, lower_bound: 86.4, upper_bound: 129.6}
+          latency_ms: 140
+        candidate:
+          order: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+          prediction: {risk_score: 0.3, prediction: 108, lower_bound: 86.4, upper_bound: 129.6}
+          latency_ms: 0.14
+
+  - id: SD-TIME-001
+    evaluation: {stratum: clear, family: time_representation, strict: rejects_changed_payloads}
+    category: temporal_format
+    title: UTC instant becomes timezone-less local wall time
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: reformat_timestamp, path: /created_at, format: local_naive, offset_minutes: 120}
+    oracle:
+      label: semantic_drift
+      expected_severity: high
+      affected_paths: [/created_at]
+      consumer_expectation: created_at is an explicit UTC ISO timestamp ending in Z.
+      required_evidence: marginal
+    fixtures:
+      - name: fixed-offset-no-host-timezone
+        baseline: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+        candidate: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T14:00:00", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+
+  - id: SD-TIME-002
+    evaluation: {stratum: clear, family: time_representation, strict: rejects_changed_payloads}
+    category: temporal_format
+    title: ISO timestamp becomes epoch-millisecond string
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: reformat_timestamp, path: /created_at, format: unix_ms_string}
+    oracle:
+      label: semantic_drift
+      expected_severity: high
+      affected_paths: [/created_at]
+      consumer_expectation: created_at remains ISO text, not a numeric epoch string.
+      required_evidence: marginal
+    fixtures:
+      - name: representation-changes-instant-preserved
+        baseline: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+        candidate: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "1768478400000", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+
+  - id: SD-DIST-001
+    evaluation: {stratum: clear, family: risk_mean, strict: passes}
+    category: distribution_range
+    title: Risk scores shift upward within the valid probability range
+    target: {service: ml-python, operation_id: predict, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: offset, path: /risk_score, value: 0.2}
+    oracle:
+      label: semantic_drift
+      expected_severity: high
+      affected_paths: [/risk_score]
+      consumer_expectation: Risk scores preserve calibration for paired inputs and a fixed model.
+      required_evidence: marginal
+    fixtures:
+      - name: lower-score
+        baseline: {risk_score: 0.3, prediction: 100, lower_bound: 80, upper_bound: 120}
+        candidate: {risk_score: 0.5, prediction: 100, lower_bound: 80, upper_bound: 120}
+      - name: higher-score
+        baseline: {risk_score: 0.7, prediction: 100, lower_bound: 80, upper_bound: 120}
+        candidate: {risk_score: 0.9, prediction: 100, lower_bound: 80, upper_bound: 120}
+
+  - id: SD-DIST-002
+    evaluation: {stratum: clear, family: risk_variance, strict: passes}
+    category: distribution_range
+    title: Risk score variance collapses while the illustrated mean is preserved
+    target: {service: ml-python, operation_id: predict, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: set, path: /risk_score, value: 0.5}
+    oracle:
+      label: semantic_drift
+      expected_severity: high
+      affected_paths: [/risk_score]
+      consumer_expectation: A fixed model discriminates risk for these distinct paired inputs.
+      required_evidence: marginal
+    fixtures:
+      - name: lower-score-collapses
+        baseline: {risk_score: 0.3, prediction: 100, lower_bound: 80, upper_bound: 120}
+        candidate: {risk_score: 0.5, prediction: 100, lower_bound: 80, upper_bound: 120}
+      - name: higher-score-collapses
+        baseline: {risk_score: 0.7, prediction: 100, lower_bound: 80, upper_bound: 120}
+        candidate: {risk_score: 0.5, prediction: 100, lower_bound: 80, upper_bound: 120}
+
+  - id: SD-ENUM-001
+    evaluation: {stratum: clear, family: conditional_enum, strict: passes}
+    category: enum_nullability
+    title: Valid approval labels exchange their meaning
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - op: map_values
+        path: /status
+        on_unmapped: keep
+        mappings:
+          - {from: APPROVED, to: DECLINED}
+          - {from: DECLINED, to: APPROVED}
+    oracle:
+      label: semantic_drift
+      expected_severity: high
+      affected_paths: [/status]
+      consumer_expectation: APPROVED correlates with low risk and DECLINED with high risk for this fixed workload.
+      required_evidence: conditional
+    fixtures:
+      - name: approved-becomes-declined
+        baseline: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+        candidate: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: DECLINED, coupon_code: null}
+      - name: declined-becomes-approved
+        baseline: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.7, status: DECLINED, coupon_code: null}
+        candidate: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.7, status: APPROVED, coupon_code: null}
+
+  - id: SD-ENUM-002
+    evaluation: {stratum: clear, family: null_sentinel, strict: passes}
+    category: enum_nullability
+    title: Missing coupon becomes a string sentinel
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - op: map_values
+        path: /coupon_code
+        on_unmapped: keep
+        mappings:
+          - {from: null, to: "UNKNOWN"}
+    oracle:
+      label: semantic_drift
+      expected_severity: medium
+      affected_paths: [/coupon_code]
+      consumer_expectation: Only null means no coupon; every non-null string is a supplied coupon.
+      required_evidence: marginal
+    fixtures:
+      - name: missing-coupon
+        baseline: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+        candidate: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: "UNKNOWN"}
+      - name: existing-coupon-unaffected
+        baseline: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: SAVE10}
+        candidate: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: SAVE10}
+
+  - id: SD-INV-001
+    evaluation: {stratum: clear, family: accounting, strict: passes}
+    category: cross_field_invariant
+    title: Total omits tax without changing individual numeric types
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: copy, path: /total, from: /subtotal}
+    oracle:
+      label: semantic_drift
+      expected_severity: high
+      affected_paths: [/total]
+      consumer_expectation: total equals subtotal plus tax.
+      required_evidence: joint
+    fixtures:
+      - name: nonzero-tax-omitted
+        baseline: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+        candidate: {subtotal: 2500, tax: 200, total: 2500, currency: USD, created_at: "2026-01-15T12:00:00Z", updated_at: "2026-01-15T12:01:00Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+
+  - id: SD-INV-002
+    evaluation: {stratum: clear, family: interval, strict: passes}
+    category: cross_field_invariant
+    title: Prediction interval bounds are swapped atomically
+    target: {service: ml-python, operation_id: predict, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: copy, path: /lower_bound, from: /upper_bound}
+      - {op: copy, path: /upper_bound, from: /lower_bound}
+    oracle:
+      label: semantic_drift
+      expected_severity: high
+      affected_paths: [/lower_bound, /upper_bound]
+      consumer_expectation: lower_bound is at most prediction, which is at most upper_bound.
+      required_evidence: joint
+    fixtures:
+      - name: distinct-bounds-swapped
+        baseline: {risk_score: 0.3, prediction: 100, lower_bound: 80, upper_bound: 120}
+        candidate: {risk_score: 0.3, prediction: 100, lower_bound: 120, upper_bound: 80}

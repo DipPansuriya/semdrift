@@ -1,0 +1,394 @@
+schema_version: "0.1"
+# Literal expected changes are independent fixtures, not outputs of the injector.
+fixture_templates:
+  order:
+    subtotal: 2500
+    tax: 200
+    total: 2700
+    currency: USD
+    created_at: "2026-01-15T12:34:56Z"
+    updated_at: "2026-01-15T12:35:56Z"
+    latency_ms: 140
+    risk_score: 0.3
+    status: APPROVED
+    coupon_code: null
+  ml: {risk_score: 0.3, prediction: 108, lower_bound: 86.4, upper_bound: 129.6}
+  gateway:
+    order: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:34:56Z", updated_at: "2026-01-15T12:35:56Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}
+    prediction: {risk_score: 0.3, prediction: 108, lower_bound: 86.4, upper_bound: 129.6}
+    latency_ms: 140
+    routing_bucket: A
+    audit_bucket: X
+faults:
+  - id: SD-UNIT-003
+    category: unit_scale
+    title: Monetary values receive a second major-to-minor conversion
+    evaluation: {stratum: clear, family: monetary_scale, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: scale, path: /subtotal, factor: 100}
+      - {op: scale, path: /tax, factor: 100}
+      - {op: scale, path: /total, factor: 100}
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/subtotal, /tax, /total], consumer_expectation: Monetary values remain in cents without double conversion., required_evidence: marginal}
+    fixtures: [{name: doubled-conversion, base: order, expected: {subtotal: 250000, tax: 20000, total: 270000}}]
+  - id: SD-UNIT-004
+    category: unit_scale
+    title: Millisecond latency becomes microseconds
+    evaluation: {stratum: clear, family: latency_scale, strict: passes}
+    target: {service: gateway-ts, operation_id: getQuote, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: scale, path: /latency_ms, factor: 1000}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/latency_ms], consumer_expectation: The gateway reports milliseconds rather than microseconds., required_evidence: marginal}
+    fixtures: [{name: milliseconds-to-microseconds, base: gateway, expected: {latency_ms: 140000}}]
+  - id: SD-UNIT-005
+    category: unit_scale
+    title: Prediction monetary values switch from minor to major units
+    evaluation: {stratum: clear, family: prediction_scale, strict: passes}
+    target: {service: ml-python, operation_id: predict, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: scale, path: /prediction, factor: 0.01}
+      - {op: scale, path: /lower_bound, factor: 0.01}
+      - {op: scale, path: /upper_bound, factor: 0.01}
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/prediction, /lower_bound, /upper_bound], consumer_expectation: Prediction and interval monetary units remain cents., required_evidence: marginal}
+    fixtures: [{name: interval-converted-together, base: ml, expected: {prediction: 1.08, lower_bound: 0.864, upper_bound: 1.296}}]
+  - id: SD-UNIT-006
+    category: unit_scale
+    title: Prediction monetary values receive a duplicate cents conversion
+    evaluation: {stratum: clear, family: prediction_scale, strict: passes}
+    target: {service: ml-python, operation_id: predict, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: scale, path: /prediction, factor: 100}
+      - {op: scale, path: /lower_bound, factor: 100}
+      - {op: scale, path: /upper_bound, factor: 100}
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/prediction, /lower_bound, /upper_bound], consumer_expectation: Monetary conversion is applied exactly once., required_evidence: marginal}
+    fixtures: [{name: interval-upscaled, base: ml, expected: {prediction: 10800, lower_bound: 8640, upper_bound: 12960}}]
+  - id: SD-UNIT-007
+    category: unit_scale
+    title: Risk probability becomes a percentage
+    evaluation: {stratum: clear, family: probability_scale, strict: rejects_changed_payloads}
+    target: {service: ml-python, operation_id: predict, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: scale, path: /risk_score, factor: 100}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/risk_score], consumer_expectation: Risk is a fraction rather than a percentage., required_evidence: marginal}
+    fixtures: [{name: fraction-to-percent, base: ml, expected: {risk_score: 30}}]
+  - id: SD-UNIT-008
+    category: unit_scale
+    title: Fractional risk is erroneously divided as though already a percentage
+    evaluation: {stratum: clear, family: probability_scale, strict: passes}
+    target: {service: ml-python, operation_id: predict, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: scale, path: /risk_score, factor: 0.01}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/risk_score], consumer_expectation: Risk units must not undergo a second percent-to-fraction conversion., required_evidence: marginal}
+    fixtures: [{name: double-division, base: ml, expected: {risk_score: 0.003}}]
+  - id: SD-UNIT-009
+    category: unit_scale
+    title: Stale monetary conversion coefficient inflates all amounts by two percent
+    evaluation: {stratum: subtle, family: monetary_scale, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: scale, path: /subtotal, factor: 1.02}
+      - {op: scale, path: /tax, factor: 1.02}
+      - {op: scale, path: /total, factor: 1.02}
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/subtotal, /tax, /total], consumer_expectation: The frozen monetary conversion coefficient must not change by two percent., required_evidence: marginal}
+    fixtures: [{name: small-consistent-scale, base: order, expected: {subtotal: 2550, tax: 204, total: 2754}}]
+  - id: SD-UNIT-010
+    category: unit_scale
+    title: Clock conversion coefficient is one percent too large
+    evaluation: {stratum: subtle, family: latency_scale, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: scale, path: /latency_ms, factor: 1.01}]
+    oracle: {label: semantic_drift, expected_severity: low, affected_paths: [/latency_ms], consumer_expectation: The elapsed-time conversion coefficient is fixed., required_evidence: marginal}
+    fixtures: [{name: small-clock-scale, base: order, expected: {latency_ms: 141.4}}]
+
+  - id: SD-TIME-005
+    category: temporal_format
+    title: Event timestamps lose minute and second precision
+    evaluation: {stratum: clear, family: time_precision, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: truncate_timestamp, path: /created_at, precision: hour}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/created_at], consumer_expectation: Event instants retain second precision rather than hourly buckets., required_evidence: marginal}
+    fixtures: [{name: hour-truncation, base: order, expected: {created_at: "2026-01-15T12:00:00Z"}}]
+  - id: SD-TIME-006
+    category: temporal_format
+    title: Event timestamps silently lose seconds
+    evaluation: {stratum: subtle, family: time_precision, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: truncate_timestamp, path: /created_at, precision: minute}]
+    oracle: {label: semantic_drift, expected_severity: low, affected_paths: [/created_at], consumer_expectation: Event instants preserve seconds for ordering within a minute., required_evidence: marginal}
+    fixtures: [{name: minute-truncation, base: order, expected: {created_at: "2026-01-15T12:34:00Z"}}]
+  - id: SD-TIME-007
+    category: temporal_format
+    title: Both lifecycle timestamps acquire a one-hour clock skew
+    evaluation: {stratum: subtle, family: clock_shift, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: shift_timestamp, path: /created_at, seconds: 3600}
+      - {op: shift_timestamp, path: /updated_at, seconds: 3600}
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/created_at, /updated_at], consumer_expectation: Absolute event instants must not shift even when lifecycle ordering is preserved., required_evidence: marginal}
+    fixtures: [{name: coherent-clock-skew, base: order, expected: {created_at: "2026-01-15T13:34:56Z", updated_at: "2026-01-15T13:35:56Z"}}]
+  - id: SD-TIME-008
+    category: temporal_format
+    title: Both lifecycle timestamps use the following calendar day
+    evaluation: {stratum: subtle, family: clock_shift, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: shift_timestamp, path: /created_at, seconds: 86400}
+      - {op: shift_timestamp, path: /updated_at, seconds: 86400}
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/created_at, /updated_at], consumer_expectation: Event dates remain their original dates within the fourteen-day population., required_evidence: marginal}
+    fixtures: [{name: following-day, base: order, expected: {created_at: "2026-01-16T12:34:56Z", updated_at: "2026-01-16T12:35:56Z"}}]
+  - id: SD-TIME-009
+    category: temporal_format
+    title: Event instant is replaced with a date-only string
+    evaluation: {stratum: clear, family: time_representation, strict: rejects_changed_payloads}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: reformat_timestamp, path: /created_at, format: date_only}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/created_at], consumer_expectation: Consumers receive an instant rather than a calendar date., required_evidence: marginal}
+    fixtures: [{name: date-only, base: order, expected: {created_at: "2026-01-15"}}]
+  - id: SD-TIME-010
+    category: temporal_format
+    title: UTC wall times are relabeled with a two-hour offset without conversion
+    evaluation: {stratum: clear, family: timezone_relabel, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations:
+      - {op: reformat_timestamp, path: /created_at, format: fixed_offset, offset_minutes: 120}
+      - {op: reformat_timestamp, path: /updated_at, format: fixed_offset, offset_minutes: 120}
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/created_at, /updated_at], consumer_expectation: Changing timezone notation must not change the represented instant., required_evidence: marginal}
+    fixtures: [{name: relabel-not-convert, base: order, expected: {created_at: "2026-01-15T12:34:56+02:00", updated_at: "2026-01-15T12:35:56+02:00"}}]
+
+  - id: SD-DIST-003
+    category: distribution_range
+    title: Risk calibration acquires a one-point bias
+    evaluation: {stratum: subtle, family: risk_mean, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: offset, path: /risk_score, value: 0.01}]
+    oracle: {label: semantic_drift, expected_severity: low, affected_paths: [/risk_score], consumer_expectation: The frozen risk model must not introduce a one-point calibration bias., required_evidence: marginal}
+    fixtures: [{name: small-mean-shift, base: order, expected: {risk_score: 0.31}}]
+  - id: SD-DIST-004
+    category: distribution_range
+    title: Risk deviations around one half expand by two percent
+    evaluation: {stratum: subtle, family: risk_variance, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: affine, path: /risk_score, factor: 1.02, offset: -0.01}]
+    oracle: {label: semantic_drift, expected_severity: low, affected_paths: [/risk_score], consumer_expectation: Risk calibration dispersion remains unchanged around the fixed pivot., required_evidence: marginal}
+    fixtures: [{name: small-dispersion-shift, base: order, expected: {risk_score: 0.296}}]
+  - id: SD-DIST-005
+    category: distribution_range
+    title: Risk deviations around one half expand by thirty percent
+    evaluation: {stratum: clear, family: risk_variance, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: affine, path: /risk_score, factor: 1.3, offset: -0.15}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/risk_score], consumer_expectation: The model must preserve its calibrated risk spread., required_evidence: marginal}
+    fixtures: [{name: inflated-dispersion, base: order, expected: {risk_score: 0.24}}]
+  - id: SD-DIST-006
+    category: distribution_range
+    title: Risk predictions are quantized to one decimal place
+    evaluation: {stratum: subtle, family: risk_quantization, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: round, path: /risk_score, decimals: 1}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/risk_score], consumer_expectation: Risk retains its calibrated precision rather than decile quantization., required_evidence: marginal}
+    fixtures: [{name: quantized-risk, baseline: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:34:56Z", updated_at: "2026-01-15T12:35:56Z", latency_ms: 140, risk_score: 0.34, status: APPROVED, coupon_code: null}, candidate: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:34:56Z", updated_at: "2026-01-15T12:35:56Z", latency_ms: 140, risk_score: 0.3, status: APPROVED, coupon_code: null}}]
+  - id: SD-DIST-007
+    category: distribution_range
+    title: Risk inference falls back to zero for every order
+    evaluation: {stratum: clear, family: risk_variance, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: set, path: /risk_score, value: 0}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/risk_score], consumer_expectation: Successful inference cannot silently become an all-zero fallback., required_evidence: marginal}
+    fixtures: [{name: zero-mass, base: order, expected: {risk_score: 0}}]
+  - id: SD-DIST-008
+    category: distribution_range
+    title: Risk scores are clipped to a central interval
+    evaluation: {stratum: clear, family: risk_clipping, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: clip, path: /risk_score, minimum: 0.4, maximum: 0.6}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/risk_score], consumer_expectation: Legitimate low and high risk predictions must not saturate at artificial bounds., required_evidence: marginal}
+    fixtures: [{name: clipped-low-cohort, base: order, expected: {risk_score: 0.4}}]
+  - id: SD-DIST-009
+    category: distribution_range
+    title: Two percent of orders receive an out-of-range risk score
+    evaluation: {stratum: subtle, family: risk_contamination, strict: rejects_changed_payloads}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: sampled_set, path: /risk_score, value: 1.5, key: /created_at, probability: 0.02, salt: 34}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/risk_score], consumer_expectation: Rare responses must obey the same probability semantics as ordinary responses., required_evidence: marginal}
+    fixtures: [{name: selected-contamination, base: order, expected: {risk_score: 1.5}}]
+  - id: SD-DIST-010
+    category: distribution_range
+    title: Risk deviations around one half contract by ten percent
+    evaluation: {stratum: subtle, family: risk_variance, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: affine, path: /risk_score, factor: 0.9, offset: 0.05}]
+    oracle: {label: semantic_drift, expected_severity: low, affected_paths: [/risk_score], consumer_expectation: Risk dispersion must not contract after an unchanged-model deployment., required_evidence: marginal}
+    fixtures: [{name: modest-dispersion-contraction, base: order, expected: {risk_score: 0.32}}]
+
+  - id: SD-ENUM-003
+    category: enum_nullability
+    title: Missing coupon becomes an empty string
+    evaluation: {stratum: clear, family: null_sentinel, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: map_values, path: /coupon_code, mappings: [{from: null, to: ""}], on_unmapped: keep}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/coupon_code], consumer_expectation: No coupon remains null rather than a present empty coupon identifier., required_evidence: marginal}
+    fixtures: [{name: empty-sentinel, base: order, expected: {coupon_code: ""}}]
+  - id: SD-ENUM-004
+    category: enum_nullability
+    title: Missing coupon becomes the literal string null
+    evaluation: {stratum: clear, family: null_sentinel, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: map_values, path: /coupon_code, mappings: [{from: null, to: "null"}], on_unmapped: keep}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/coupon_code], consumer_expectation: JSON null and the identifier string null are not interchangeable., required_evidence: marginal}
+    fixtures: [{name: literal-null, base: order, expected: {coupon_code: "null"}}]
+  - id: SD-ENUM-005
+    category: enum_nullability
+    title: Every decision becomes APPROVED
+    evaluation: {stratum: clear, family: enum_collapse, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: set, path: /status, value: APPROVED}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/status], consumer_expectation: High-risk declines must not be silently approved., required_evidence: marginal}
+    fixtures: [{name: declined-becomes-approved, baseline: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:34:56Z", updated_at: "2026-01-15T12:35:56Z", latency_ms: 140, risk_score: 0.7, status: DECLINED, coupon_code: null}, candidate: {subtotal: 2500, tax: 200, total: 2700, currency: USD, created_at: "2026-01-15T12:34:56Z", updated_at: "2026-01-15T12:35:56Z", latency_ms: 140, risk_score: 0.7, status: APPROVED, coupon_code: null}}]
+  - id: SD-ENUM-006
+    category: enum_nullability
+    title: Decision codes change case
+    evaluation: {stratum: clear, family: enum_encoding, strict: rejects_changed_payloads}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: map_values, path: /status, mappings: [{from: APPROVED, to: approved}, {from: DECLINED, to: declined}], on_unmapped: keep}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/status], consumer_expectation: Case-sensitive decision codes retain their registered spelling., required_evidence: marginal}
+    fixtures: [{name: lowercase-decision, base: order, expected: {status: approved}}]
+  - id: SD-ENUM-007
+    category: enum_nullability
+    title: Two percent of absent coupons become UNKNOWN
+    evaluation: {stratum: subtle, family: sparse_null_sentinel, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: sampled_set, path: /coupon_code, value: UNKNOWN, key: /created_at, probability: 0.02, salt: 34}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/coupon_code], consumer_expectation: Even rare missing coupons must preserve null rather than a sentinel identifier., required_evidence: marginal}
+    fixtures: [{name: selected-null-replacement, base: order, expected: {coupon_code: UNKNOWN}}]
+  - id: SD-ENUM-008
+    category: enum_nullability
+    title: Five percent of absent coupons become empty strings
+    evaluation: {stratum: subtle, family: sparse_null_sentinel, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: sampled_set, path: /coupon_code, value: "", key: /created_at, probability: 0.05, salt: 34}]
+    oracle: {label: semantic_drift, expected_severity: low, affected_paths: [/coupon_code], consumer_expectation: Rare null-to-empty conversion must not create spurious coupon identifiers., required_evidence: marginal}
+    fixtures: [{name: selected-empty-replacement, base: order, expected: {coupon_code: ""}}]
+  - id: SD-ENUM-009
+    category: enum_nullability
+    title: Independent routing bucket meanings are exchanged
+    evaluation:
+      stratum: observability_bound
+      family: independent_bucket_permutation
+      strict: passes
+      assumption: Under the ideal independent-uniform hash-draw population model the fair A/B routing bucket is independent of every other observed field; swapping its hidden routing meanings preserves the full joint law. Finite samples can still produce chance alerts. Paired IDs and the external routing map are withheld from every detector.
+    target: {service: gateway-ts, operation_id: getQuote, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: map_values, path: /routing_bucket, mappings: [{from: A, to: B}, {from: B, to: A}], on_unmapped: keep}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/routing_bucket], consumer_expectation: The external routing policy maps A to east and B to west without exchanging individual assignments., required_evidence: consumer_context}
+    fixtures: [{name: hidden-route-assignment, base: gateway, expected: {routing_bucket: B}}]
+  - id: SD-ENUM-010
+    category: enum_nullability
+    title: Independent audit bucket meanings are exchanged
+    evaluation:
+      stratum: observability_bound
+      family: independent_bucket_permutation
+      strict: passes
+      assumption: Under the ideal independent-uniform hash-draw population model the fair X/Y audit bucket is independent of every other observed field; its permutation preserves the full joint law. The two bucket scenarios share one mechanism family and are not independent discoveries.
+    target: {service: gateway-ts, operation_id: getQuote, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: map_values, path: /audit_bucket, mappings: [{from: X, to: Y}, {from: Y, to: X}], on_unmapped: keep}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/audit_bucket], consumer_expectation: The external audit policy must retain individual X/Y assignments to their original retention regimes., required_evidence: consumer_context}
+    fixtures: [{name: hidden-audit-assignment, base: gateway, expected: {audit_bucket: Y}}]
+
+  - id: SD-INV-003
+    category: cross_field_invariant
+    title: Every invoice total gains one minor currency unit
+    evaluation: {stratum: clear, family: accounting, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: offset, path: /total, value: 1}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/total], consumer_expectation: Even one-cent errors violate total equals subtotal plus tax., required_evidence: joint}
+    fixtures: [{name: one-cent-discrepancy, base: order, expected: {total: 2701}}]
+  - id: SD-INV-004
+    category: cross_field_invariant
+    title: Tax is copied from subtotal without recomputing total
+    evaluation: {stratum: clear, family: accounting, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: copy, path: /tax, from: /subtotal}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/tax], consumer_expectation: Invoice components and the total must agree., required_evidence: joint}
+    fixtures: [{name: tax-source-confusion, base: order, expected: {tax: 2500}}]
+  - id: SD-INV-005
+    category: cross_field_invariant
+    title: Tax sign reverses without updating the total
+    evaluation: {stratum: clear, family: accounting, strict: rejects_changed_payloads}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: scale, path: /tax, factor: -1}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/tax], consumer_expectation: Positive taxes remain charges and reconcile with the total., required_evidence: joint}
+    fixtures: [{name: reversed-tax-sign, base: order, expected: {tax: -200}}]
+  - id: SD-INV-006
+    category: cross_field_invariant
+    title: Lower prediction bound is copied from the upper bound
+    evaluation: {stratum: clear, family: interval, strict: passes}
+    target: {service: ml-python, operation_id: predict, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: copy, path: /lower_bound, from: /upper_bound}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/lower_bound], consumer_expectation: The prediction must lie inside its interval., required_evidence: joint}
+    fixtures: [{name: lower-bound-above-prediction, base: ml, expected: {lower_bound: 129.6}}]
+  - id: SD-INV-007
+    category: cross_field_invariant
+    title: Point prediction changes without recomputing its interval
+    evaluation: {stratum: clear, family: interval, strict: passes}
+    target: {service: ml-python, operation_id: predict, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: scale, path: /prediction, factor: 10}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/prediction], consumer_expectation: Prediction and interval must describe the same inference result., required_evidence: joint}
+    fixtures: [{name: point-outside-interval, base: ml, expected: {prediction: 1080}}]
+  - id: SD-INV-008
+    category: cross_field_invariant
+    title: Two percent of invoice totals silently become zero
+    evaluation: {stratum: subtle, family: sparse_accounting, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: sampled_set, path: /total, value: 0, key: /created_at, probability: 0.02, salt: 34}]
+    oracle: {label: semantic_drift, expected_severity: high, affected_paths: [/total], consumer_expectation: Accounting equality must hold on rare responses as well as common ones., required_evidence: joint}
+    fixtures: [{name: selected-zero-total, base: order, expected: {total: 0}}]
+  - id: SD-INV-009
+    category: cross_field_invariant
+    title: Gateway latency disagrees with the propagated order latency
+    evaluation: {stratum: clear, family: propagation_identity, strict: passes}
+    target: {service: gateway-ts, operation_id: getQuote, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: offset, path: /latency_ms, value: 5}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/latency_ms], consumer_expectation: The gateway latency field must equal the nested order latency rather than adding an undocumented offset., required_evidence: joint}
+    fixtures: [{name: inconsistent-propagation, base: gateway, expected: {latency_ms: 145}}]
+  - id: SD-INV-010
+    category: cross_field_invariant
+    title: Strictly later update time is replaced by creation time
+    evaluation: {stratum: subtle, family: lifecycle, strict: passes}
+    target: {service: order-kotlin, operation_id: getOrder, response_status: 200}
+    application: all_matching_candidate_responses
+    mutations: [{op: copy, path: /updated_at, from: /created_at}]
+    oracle: {label: semantic_drift, expected_severity: medium, affected_paths: [/updated_at], consumer_expectation: This workload requires a strictly positive update delay rather than merely nondecreasing timestamps., required_evidence: joint}
+    fixtures: [{name: vanished-update-delay, base: order, expected: {updated_at: "2026-01-15T12:34:56Z"}}]

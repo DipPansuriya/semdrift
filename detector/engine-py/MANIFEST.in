@@ -1,0 +1,6 @@
+include LICENSE
+include README.md
+# These integration tests require the full repository, not the standalone engine sdist.
+exclude tests/test_action_quickstart.py
+exclude tests/test_evaluation.py
+exclude tests/test_live_verification.py

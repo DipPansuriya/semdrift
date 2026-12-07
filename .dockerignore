@@ -1,0 +1,15 @@
+**
+!detector/
+!detector/proxy-ts/
+!detector/proxy-ts/**
+!benchmark/
+!benchmark/contracts/
+!benchmark/contracts/**
+!benchmark/schema/
+!benchmark/schema/**
+!benchmark/faults/
+!benchmark/faults/**
+**/node_modules
+**/dist
+**/.venv
+**/.DS_Store

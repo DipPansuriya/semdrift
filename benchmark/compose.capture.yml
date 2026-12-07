@@ -1,0 +1,93 @@
+x-proxy: &proxy
+  build:
+    context: ..
+    dockerfile: detector/proxy-ts/Dockerfile
+  init: true
+  read_only: true
+  volumes:
+    - capture-data:/data
+  healthcheck:
+    test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health', {signal: AbortSignal.timeout(1500)}).then(r => {if (!r.ok) process.exit(1)}).catch(() => process.exit(1))"]
+    interval: 1s
+    timeout: 2s
+    retries: 30
+    start_period: 2s
+
+x-capture-env: &capture-env
+  CAPTURE_RUN_ID: "${CAPTURE_RUN_ID:?Set a fresh 32-character lowercase hex run ID}"
+  RUNTIME_PLAN: "${RUNTIME_PLAN:?Compile a single runtime plan first}"
+  CAPTURE_DIR: /data
+
+services:
+  capture-init:
+    build:
+      context: ..
+      dockerfile: detector/proxy-ts/Dockerfile
+    read_only: true
+    volumes:
+      - capture-data:/data
+    command: ["node", "dist/src/initialize.js"]
+
+  order-proxy:
+    <<: *proxy
+    environment:
+      <<: *capture-env
+      CAPTURE_SERVICE: order-kotlin
+      UPSTREAM_URL: http://order-kotlin:8080
+    depends_on:
+      capture-init: {condition: service_completed_successfully}
+      order-kotlin: {condition: service_healthy}
+
+  ml-proxy:
+    <<: *proxy
+    environment:
+      <<: *capture-env
+      CAPTURE_SERVICE: ml-python
+      UPSTREAM_URL: http://ml-python:8080
+    depends_on:
+      capture-init: {condition: service_completed_successfully}
+      ml-python: {condition: service_healthy}
+
+  gateway-ts:
+    environment:
+      ORDER_URL: http://order-proxy:8080
+      ML_URL: http://ml-proxy:8080
+    depends_on:
+      order-proxy: {condition: service_healthy}
+      ml-proxy: {condition: service_healthy}
+
+  gateway-proxy:
+    <<: *proxy
+    environment:
+      <<: *capture-env
+      CAPTURE_SERVICE: gateway-ts
+      UPSTREAM_URL: http://gateway-ts:8080
+    ports:
+      - "127.0.0.1:${SEMDRIFT_CAPTURE_PORT:-8083}:8080"
+    depends_on:
+      capture-init: {condition: service_completed_successfully}
+      gateway-ts: {condition: service_healthy}
+
+  gateway-direct:
+    build:
+      context: .
+      dockerfile: services/gateway-ts/Dockerfile
+    init: true
+    read_only: true
+    environment:
+      ORDER_URL: http://order-kotlin:8080
+      ML_URL: http://ml-python:8080
+      SEMDRIFT_SEED: "${SEMDRIFT_SEED:-20261206}"
+    ports:
+      - "127.0.0.1:${SEMDRIFT_DIRECT_PORT:-8084}:8080"
+    depends_on:
+      order-kotlin: {condition: service_healthy}
+      ml-python: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health', {signal: AbortSignal.timeout(2000)}).then(r => {if (!r.ok) process.exit(1)}).catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  capture-data:

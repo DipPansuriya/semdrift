@@ -1,0 +1,734 @@
+{
+  "protocol": "phase3-v1",
+  "status": "complete",
+  "sizes": [
+    50,
+    100,
+    500
+  ],
+  "positive_seed": 20261206,
+  "benign_seeds": [
+    9072919817502605556,
+    7928400881196014967,
+    5073528952708026972,
+    8647891562326232175,
+    3891092423937374592,
+    7000785206468220504,
+    1081144313928828156,
+    3207989180995376711,
+    1582952307002203790,
+    2205980313980416906,
+    4958049451964581182,
+    1177612003054713794,
+    4597585166824164355,
+    6602051047077163770,
+    2774232432877232689,
+    3510573579942466298,
+    6658778117213061031,
+    1957850419215851588,
+    6873340991464299199,
+    5806022569142857065
+  ],
+  "config": {
+    "ks_method": "dkw_union_bound",
+    "min_samples": 50,
+    "alpha": 0.01,
+    "min_ks": 0.15,
+    "min_normalized_wasserstein": 0.2,
+    "min_rate_change": 0.1,
+    "min_invariant_violation_rate": 0.05,
+    "min_conditional_eta_squared": 0.1,
+    "max_categories": 20,
+    "max_fields": 64,
+    "max_records": 10000
+  },
+  "source_sha256": {
+    "benchmark/compose.capture.yml": "e0abdf4471b82e9fa97b6aa6f238b849522830e2beb2b9815df5ce59d6689d57",
+    "benchmark/contracts/responses.schema.json": "4352dcc259f93e6df1602a60707926504d0f1146fbbf0686a937329133fa625e",
+    "benchmark/contracts/strict-responses.schema.json": "00945bc1b53b35d62faf37a19b7207ef098452750f18e513682a56b1dc793c8f",
+    "benchmark/docker-compose.yml": "f6ec9ecc54f0ae9fb1dbad3e8f99ed555c4b81cf7d4feffbb21242aced472e20",
+    "benchmark/fault_spec.py": "678acd9049de947d0671623d71286d319aac5db29decc95b565fc8b1ca3a535d",
+    "benchmark/faults/expanded.yaml": "ad14cbc38a9c521e779f2546427cb54e5d9b381f2e8793df7a052e4d3b6297b3",
+    "benchmark/faults/representative.yaml": "59aa5db8d855d976affd1da97d01705c59608a2e63b79fee2e4f300afeface5d",
+    "benchmark/faults/strict-temporal.yaml": "ecee4231180625a4eeecf01f499fbf0050611339a19828c63f750afdbfbaf962",
+    "benchmark/replay.py": "4e19c31d7c34ae56c6bddaa395c844373f727f16f38659bc9105e9db345fb87a",
+    "benchmark/runtime_plan.py": "8daf46f3225768d40d1535b5a737afb19fb9c74cc6be49a702c0b0eeecc140ac",
+    "benchmark/schema/fault-catalog.schema.json": "fa6802b65c02849690adc992973eddd3b6a1f59af7007e2a78f131d0c1774dbd",
+    "benchmark/services/gateway-ts/Dockerfile": "b27c5d5105134ca8adb026f0b435fc3a31a319e4372b26628a2fad04b15256f7",
+    "benchmark/services/gateway-ts/package-lock.json": "d0239be5e4d989b1439881be5ccff13c933cbe202a4551c4f6a500460e280c3f",
+    "benchmark/services/gateway-ts/package.json": "d8fabeea189a205cc9854e4cd71cb3569898b0904ad7728df628f1c85364e316",
+    "benchmark/services/gateway-ts/src/index.ts": "a3f71c5a428b9f53b76f471f40f518fb975f07e59e42731bfa3dbd7ee2432114",
+    "benchmark/services/gateway-ts/src/server.ts": "8edea593192eaa81a1f03f45af1e764d8b8ffa8823069b7b643e15b1a87ad401",
+    "benchmark/services/gateway-ts/test/server.test.ts": "ecb615d3c6463a8c884044485c253564e1dfe40efa5f595a3c68833bbf17d447",
+    "benchmark/services/gateway-ts/tsconfig.json": "3a2b428e0953cbe15764aa632cd6bd22ff0c8046a0c0c771c4c5638bca2ad972",
+    "benchmark/services/ml-python/Dockerfile": "cb6c569a9c1c7bac2da556de293dea365d44b89809a7c90e0fc3e040bf56e26c",
+    "benchmark/services/ml-python/app.py": "56d1313ce7b5afd791533e21e6926e86ddd98b9d7f63d6fff5c59422ec64ca04",
+    "benchmark/services/ml-python/requirements-test.txt": "84a869ce0ab453cbdb7dbf81622ea2bc4eaddcc182528fbaacba09365df9446d",
+    "benchmark/services/ml-python/requirements-torch.txt": "9cfecafcba772765b423fff9b385a753166fed4852b3595e6800f918d9044563",
+    "benchmark/services/ml-python/requirements.txt": "91116075801c0ecf9834e4431c42934ef96aa97c220196081c9ca653d0c137a2",
+    "benchmark/services/ml-python/test_app.py": "29d92079a17297a1a9fb773079a2d3fc59ea153031a9868e2d2b69741cd90704",
+    "benchmark/services/order-kotlin/Dockerfile": "73a12377ee2d7d9f155c2f582bd8fedf149f0a8ebc0f9e34ff265b9200fb1be5",
+    "benchmark/services/order-kotlin/build.gradle.kts": "24cd4845dae63f370dd5b4304915cdcef9a9d7190a725e55f3e61beb081106b3",
+    "benchmark/services/order-kotlin/settings.gradle.kts": "0ea482bd059eb885b09997485f8b90c876c6c197145e2f6f111a7812eac71313",
+    "benchmark/services/order-kotlin/src/main/kotlin/org/semdrift/orders/Application.kt": "466a4d2c1c40837082469866e29442b745f5b5e782b8c1fb439ad6e70b3b9e39",
+    "benchmark/services/order-kotlin/src/main/kotlin/org/semdrift/orders/OrderGenerator.kt": "7a56c5f775fcaf530c02464687ee0d6c88d48d53ba607596dbbdf6f9e559519f",
+    "benchmark/services/order-kotlin/src/test/kotlin/org/semdrift/orders/OrderControllerTest.kt": "3f7d9f80c1cbbf12b64c3bc51d0120e94b192eb1529610f3eeef0696d4812543",
+    "benchmark/smoke_test.py": "d083e82d0efe8bd903138122dacf09e73e7512e5f4411ba797829b70562ee734",
+    "benchmark/verify_engine.py": "fd3ae135f87514c9de27b2a935117d146ad797506a969f74230545cde1f5de6b",
+    "benchmark/verify_live.py": "5ecf648d27d625f2244312471e892ffdd6bd4ea200d90897d8fc3dbbac2761af",
+    "detector/engine-py/pyproject.toml": "79c4b55fde2d4c10c11c0716c9f989cd12077fd3ce43d6a3a3246e9f8cf70fac",
+    "detector/engine-py/src/semdrift/__init__.py": "c75b4b9194e6540adf0fef73d03c278c4778906d104a26c7c40c48caf21150d0",
+    "detector/engine-py/src/semdrift/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "detector/engine-py/src/semdrift/cli.py": "df4185f5398c896c1e8afe5dc79cfa10dbbaae19d1cbd165240c8f7900cb7eb8",
+    "detector/engine-py/src/semdrift/engine.py": "503cf32c6553297011b2a551af48d81d4ec366204dc458ffff4abe2fdd81e152",
+    "detector/engine-py/src/semdrift/io.py": "86bba6f37da6eb60764acf208838406db74ed43850c1c2ca805a78e28416d49d",
+    "detector/engine-py/src/semdrift/models.py": "0f1d1677d0d168c90ade95118bf1379b4072cba29f241cd0189537f89dc07ddc",
+    "detector/engine-py/src/semdrift_engine.egg-info/SOURCES.txt": "70e51cb949d2a2c6e913a2f3fd209f2efe953fe5d0b15cc2fc01365b10eaafff",
+    "detector/engine-py/src/semdrift_engine.egg-info/dependency_links.txt": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "detector/engine-py/src/semdrift_engine.egg-info/entry_points.txt": "afbb40fb00ac4528341bf9a9142874f9d1e927694fddb973b8f6f1bd90ea7fdd",
+    "detector/engine-py/src/semdrift_engine.egg-info/requires.txt": "36c6a199ab55e3eaee87c9419a317c9669dcd1b990cfb55dc1c43e3f68b392ca",
+    "detector/engine-py/src/semdrift_engine.egg-info/top_level.txt": "1065278da540f1b723c647f1d84729a73eecd589eb25d681615a6b61cf661354",
+    "detector/engine-py/tests/test_engine.py": "a42bdc7dd6cab1f8fb8d0b34ed4795bec23c7fda0bc1988fbee2883b34d538e3",
+    "detector/engine-py/tests/test_evaluation.py": "72769cc6e97e361955ccad7965ea32d28ba11c143fb4e8c4c360e86c1ef7f08d",
+    "detector/engine-py/tests/test_live_verification.py": "029addf0f7a4e1b4a9a2fe49ccf6c2999a69efdf152f3a659510547ad85b8242",
+    "detector/proxy-ts/Dockerfile": "106ed2c6827995fcaf52b371982e475080724ce4adb80488e515fa5d32a2ef92",
+    "detector/proxy-ts/package-lock.json": "077a6ed15095843982f639f2a4530f5a7a5abe8e1af5b4560042a715d5739c08",
+    "detector/proxy-ts/package.json": "b06aeb57ff761e15262f2ee5d95bae6f9441f642d20d0a43d84293b7ce403d4d",
+    "detector/proxy-ts/src/index.ts": "e0113a7bd28d563b28bfad879d455ed6127c32587ebccf3c174882030d76778d",
+    "detector/proxy-ts/src/initialize.ts": "ae1e83f7de982c8f3877a86221c345a42ee631a22befe5ceb7fd16a269a98129",
+    "detector/proxy-ts/src/json.ts": "4252c66fe9b488c54d6abd02f72a3106d93d78d0770cebd86bb21a6998d9f930",
+    "detector/proxy-ts/src/plan.ts": "35a6a6f73a173cc0d0f0a1521c304a31e617e21dd90801625527667496da75a1",
+    "detector/proxy-ts/src/privacy.ts": "bee2dfd339b41863fdb1a6e89366421776e3fcff7cc3639bbfe8d35e55cdf752",
+    "detector/proxy-ts/src/server.ts": "54a2e077f84fffe030ff8f7c78b1113a44112a0b87df94f7d5f1214cb42e4bdd",
+    "detector/proxy-ts/src/sink.ts": "77b1e394e49450278b98803ec37b8ba4381b13deaf43a23408905630c5410f0b",
+    "detector/proxy-ts/test/proxy.test.ts": "2d570251ae51e2b8f79fb40f23256ef66dcd04f69d153380cc79824ebfaa3fdc",
+    "detector/proxy-ts/tsconfig.json": "3a1acd2d56ebb572315e83aaede5c74827aa9e7f04c16173d2f35907ec10e0b6",
+    "eval/baselines/permissive.openapi.yaml": "fce0bcb4a0bdb15a3cb9bc52482298dc55dc75bfc2de7ac854a0b7ff61f8d71b",
+    "eval/baselines/strict.openapi.yaml": "cfdafab4e2194c167f27c450d999d21300353c8d6b9a3ee07bb9ec5856a4d455",
+    "eval/run_benchmark.py": "7dcf80f326dd6e347914c2637ea628ade8a62b5ec56fc822427f9cbf1bf7feba",
+    "tests/test_fault_catalog.py": "57977ef867bca68d2deab0e6f0af1933c1b5981133db8990c347db783374c06a",
+    "tests/test_replay.py": "7b83dd23e70bdefa19719a2ecb7c6c01aa73d3c5693e22f5dc1cbe7ddf83b019",
+    "tests/test_runtime_plan.py": "e7ccc68a8ebb149bcf2851ed9063bb6f85df51d7da13e25f371f67a1c7677682"
+  },
+  "catalog": {
+    "SD-UNIT-003": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "unit_scale",
+      "stratum": "clear",
+      "family": "monetary_scale",
+      "strict": "passes"
+    },
+    "SD-UNIT-004": {
+      "target": {
+        "service": "gateway-ts",
+        "operation_id": "getQuote",
+        "response_status": 200
+      },
+      "category": "unit_scale",
+      "stratum": "clear",
+      "family": "latency_scale",
+      "strict": "passes"
+    },
+    "SD-UNIT-005": {
+      "target": {
+        "service": "ml-python",
+        "operation_id": "predict",
+        "response_status": 200
+      },
+      "category": "unit_scale",
+      "stratum": "clear",
+      "family": "prediction_scale",
+      "strict": "passes"
+    },
+    "SD-UNIT-006": {
+      "target": {
+        "service": "ml-python",
+        "operation_id": "predict",
+        "response_status": 200
+      },
+      "category": "unit_scale",
+      "stratum": "clear",
+      "family": "prediction_scale",
+      "strict": "passes"
+    },
+    "SD-UNIT-007": {
+      "target": {
+        "service": "ml-python",
+        "operation_id": "predict",
+        "response_status": 200
+      },
+      "category": "unit_scale",
+      "stratum": "clear",
+      "family": "probability_scale",
+      "strict": "rejects_changed_payloads"
+    },
+    "SD-UNIT-008": {
+      "target": {
+        "service": "ml-python",
+        "operation_id": "predict",
+        "response_status": 200
+      },
+      "category": "unit_scale",
+      "stratum": "clear",
+      "family": "probability_scale",
+      "strict": "passes"
+    },
+    "SD-UNIT-009": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "unit_scale",
+      "stratum": "subtle",
+      "family": "monetary_scale",
+      "strict": "passes"
+    },
+    "SD-UNIT-010": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "unit_scale",
+      "stratum": "subtle",
+      "family": "latency_scale",
+      "strict": "passes"
+    },
+    "SD-TIME-005": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "temporal_format",
+      "stratum": "clear",
+      "family": "time_precision",
+      "strict": "passes"
+    },
+    "SD-TIME-006": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "temporal_format",
+      "stratum": "subtle",
+      "family": "time_precision",
+      "strict": "passes"
+    },
+    "SD-TIME-007": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "temporal_format",
+      "stratum": "subtle",
+      "family": "clock_shift",
+      "strict": "passes"
+    },
+    "SD-TIME-008": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "temporal_format",
+      "stratum": "subtle",
+      "family": "clock_shift",
+      "strict": "passes"
+    },
+    "SD-TIME-009": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "temporal_format",
+      "stratum": "clear",
+      "family": "time_representation",
+      "strict": "rejects_changed_payloads"
+    },
+    "SD-TIME-010": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "temporal_format",
+      "stratum": "clear",
+      "family": "timezone_relabel",
+      "strict": "passes"
+    },
+    "SD-DIST-003": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "distribution_range",
+      "stratum": "subtle",
+      "family": "risk_mean",
+      "strict": "passes"
+    },
+    "SD-DIST-004": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "distribution_range",
+      "stratum": "subtle",
+      "family": "risk_variance",
+      "strict": "passes"
+    },
+    "SD-DIST-005": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "distribution_range",
+      "stratum": "clear",
+      "family": "risk_variance",
+      "strict": "passes"
+    },
+    "SD-DIST-006": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "distribution_range",
+      "stratum": "subtle",
+      "family": "risk_quantization",
+      "strict": "passes"
+    },
+    "SD-DIST-007": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "distribution_range",
+      "stratum": "clear",
+      "family": "risk_variance",
+      "strict": "passes"
+    },
+    "SD-DIST-008": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "distribution_range",
+      "stratum": "clear",
+      "family": "risk_clipping",
+      "strict": "passes"
+    },
+    "SD-DIST-009": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "distribution_range",
+      "stratum": "subtle",
+      "family": "risk_contamination",
+      "strict": "rejects_changed_payloads"
+    },
+    "SD-DIST-010": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "distribution_range",
+      "stratum": "subtle",
+      "family": "risk_variance",
+      "strict": "passes"
+    },
+    "SD-ENUM-003": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "enum_nullability",
+      "stratum": "clear",
+      "family": "null_sentinel",
+      "strict": "passes"
+    },
+    "SD-ENUM-004": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "enum_nullability",
+      "stratum": "clear",
+      "family": "null_sentinel",
+      "strict": "passes"
+    },
+    "SD-ENUM-005": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "enum_nullability",
+      "stratum": "clear",
+      "family": "enum_collapse",
+      "strict": "passes"
+    },
+    "SD-ENUM-006": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "enum_nullability",
+      "stratum": "clear",
+      "family": "enum_encoding",
+      "strict": "rejects_changed_payloads"
+    },
+    "SD-ENUM-007": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "enum_nullability",
+      "stratum": "subtle",
+      "family": "sparse_null_sentinel",
+      "strict": "passes"
+    },
+    "SD-ENUM-008": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "enum_nullability",
+      "stratum": "subtle",
+      "family": "sparse_null_sentinel",
+      "strict": "passes"
+    },
+    "SD-ENUM-009": {
+      "target": {
+        "service": "gateway-ts",
+        "operation_id": "getQuote",
+        "response_status": 200
+      },
+      "category": "enum_nullability",
+      "stratum": "observability_bound",
+      "family": "independent_bucket_permutation",
+      "strict": "passes",
+      "assumption": "Under the ideal independent-uniform hash-draw population model the fair A/B routing bucket is independent of every other observed field; swapping its hidden routing meanings preserves the full joint law. Finite samples can still produce chance alerts. Paired IDs and the external routing map are withheld from every detector."
+    },
+    "SD-ENUM-010": {
+      "target": {
+        "service": "gateway-ts",
+        "operation_id": "getQuote",
+        "response_status": 200
+      },
+      "category": "enum_nullability",
+      "stratum": "observability_bound",
+      "family": "independent_bucket_permutation",
+      "strict": "passes",
+      "assumption": "Under the ideal independent-uniform hash-draw population model the fair X/Y audit bucket is independent of every other observed field; its permutation preserves the full joint law. The two bucket scenarios share one mechanism family and are not independent discoveries."
+    },
+    "SD-INV-003": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "cross_field_invariant",
+      "stratum": "clear",
+      "family": "accounting",
+      "strict": "passes"
+    },
+    "SD-INV-004": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "cross_field_invariant",
+      "stratum": "clear",
+      "family": "accounting",
+      "strict": "passes"
+    },
+    "SD-INV-005": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "cross_field_invariant",
+      "stratum": "clear",
+      "family": "accounting",
+      "strict": "rejects_changed_payloads"
+    },
+    "SD-INV-006": {
+      "target": {
+        "service": "ml-python",
+        "operation_id": "predict",
+        "response_status": 200
+      },
+      "category": "cross_field_invariant",
+      "stratum": "clear",
+      "family": "interval",
+      "strict": "passes"
+    },
+    "SD-INV-007": {
+      "target": {
+        "service": "ml-python",
+        "operation_id": "predict",
+        "response_status": 200
+      },
+      "category": "cross_field_invariant",
+      "stratum": "clear",
+      "family": "interval",
+      "strict": "passes"
+    },
+    "SD-INV-008": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "cross_field_invariant",
+      "stratum": "subtle",
+      "family": "sparse_accounting",
+      "strict": "passes"
+    },
+    "SD-INV-009": {
+      "target": {
+        "service": "gateway-ts",
+        "operation_id": "getQuote",
+        "response_status": 200
+      },
+      "category": "cross_field_invariant",
+      "stratum": "clear",
+      "family": "propagation_identity",
+      "strict": "passes"
+    },
+    "SD-INV-010": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "cross_field_invariant",
+      "stratum": "subtle",
+      "family": "lifecycle",
+      "strict": "passes"
+    },
+    "SD-UNIT-001": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "unit_scale",
+      "stratum": "clear",
+      "family": "monetary_scale",
+      "strict": "passes"
+    },
+    "SD-UNIT-002": {
+      "target": {
+        "service": "gateway-ts",
+        "operation_id": "getQuote",
+        "response_status": 200
+      },
+      "category": "unit_scale",
+      "stratum": "clear",
+      "family": "latency_scale",
+      "strict": "passes"
+    },
+    "SD-TIME-001": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "temporal_format",
+      "stratum": "clear",
+      "family": "time_representation",
+      "strict": "rejects_changed_payloads"
+    },
+    "SD-TIME-002": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "temporal_format",
+      "stratum": "clear",
+      "family": "time_representation",
+      "strict": "rejects_changed_payloads"
+    },
+    "SD-DIST-001": {
+      "target": {
+        "service": "ml-python",
+        "operation_id": "predict",
+        "response_status": 200
+      },
+      "category": "distribution_range",
+      "stratum": "clear",
+      "family": "risk_mean",
+      "strict": "passes"
+    },
+    "SD-DIST-002": {
+      "target": {
+        "service": "ml-python",
+        "operation_id": "predict",
+        "response_status": 200
+      },
+      "category": "distribution_range",
+      "stratum": "clear",
+      "family": "risk_variance",
+      "strict": "passes"
+    },
+    "SD-ENUM-001": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "enum_nullability",
+      "stratum": "clear",
+      "family": "conditional_enum",
+      "strict": "passes"
+    },
+    "SD-ENUM-002": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "enum_nullability",
+      "stratum": "clear",
+      "family": "null_sentinel",
+      "strict": "passes"
+    },
+    "SD-INV-001": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "cross_field_invariant",
+      "stratum": "clear",
+      "family": "accounting",
+      "strict": "passes"
+    },
+    "SD-INV-002": {
+      "target": {
+        "service": "ml-python",
+        "operation_id": "predict",
+        "response_status": 200
+      },
+      "category": "cross_field_invariant",
+      "stratum": "clear",
+      "family": "interval",
+      "strict": "passes"
+    },
+    "SD-TIME-003": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "temporal_format",
+      "stratum": "clear",
+      "family": "time_precision",
+      "strict": "passes"
+    },
+    "SD-TIME-004": {
+      "target": {
+        "service": "order-kotlin",
+        "operation_id": "getOrder",
+        "response_status": 200
+      },
+      "category": "temporal_format",
+      "stratum": "clear",
+      "family": "lifecycle",
+      "strict": "passes"
+    }
+  },
+  "versions": {
+    "semdrift-engine": "0.1.0",
+    "numpy": "2.2.5",
+    "scipy": "1.15.3",
+    "jsonschema": "4.25.1",
+    "rfc3339-validator": "0.1.4",
+    "pydantic": "2.11.3",
+    "PyYAML": "6.0.3"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-26.7.3-arm64-arm-64bit",
+  "baseline_ids": [
+    1,
+    500
+  ],
+  "candidate_ids": [
+    501,
+    1000
+  ],
+  "seed_derivation": "first 64 SHA256 bits of semdrift-phase3-benign-v1|i modulo 2^63, i=0..19",
+  "project": "semdrift-phase3-full-417576e9",
+  "build_ms": 753.1141249928623,
+  "images": [
+    {
+      "id": "sha256:5c511b4b54150ec90fcefb80ce0e22c8e8f44b78af4c5c5d04837d3b4548a107",
+      "repo_digests": [
+        "semdrift-check-417576e9-ml-python@sha256:5c511b4b54150ec90fcefb80ce0e22c8e8f44b78af4c5c5d04837d3b4548a107",
+        "semdrift-live-417576e9-ml-python@sha256:5c511b4b54150ec90fcefb80ce0e22c8e8f44b78af4c5c5d04837d3b4548a107",
+        "semdrift-live-final-417576e9-ml-python@sha256:5c511b4b54150ec90fcefb80ce0e22c8e8f44b78af4c5c5d04837d3b4548a107",
+        "semdrift-phase3-full-417576e9-ml-python@sha256:5c511b4b54150ec90fcefb80ce0e22c8e8f44b78af4c5c5d04837d3b4548a107",
+        "semdrift-phase3-preflight-417576e9-ml-python@sha256:5c511b4b54150ec90fcefb80ce0e22c8e8f44b78af4c5c5d04837d3b4548a107"
+      ]
+    },
+    {
+      "id": "sha256:9d38ed7711135c87d96d732ddcb286606a34542f298d21ea6d71c414a6568429",
+      "repo_digests": [
+        "semdrift-check-417576e9-order-kotlin@sha256:9d38ed7711135c87d96d732ddcb286606a34542f298d21ea6d71c414a6568429",
+        "semdrift-live-417576e9-order-kotlin@sha256:9d38ed7711135c87d96d732ddcb286606a34542f298d21ea6d71c414a6568429",
+        "semdrift-live-final-417576e9-order-kotlin@sha256:9d38ed7711135c87d96d732ddcb286606a34542f298d21ea6d71c414a6568429",
+        "semdrift-phase3-full-417576e9-order-kotlin@sha256:9d38ed7711135c87d96d732ddcb286606a34542f298d21ea6d71c414a6568429",
+        "semdrift-phase3-preflight-417576e9-order-kotlin@sha256:9d38ed7711135c87d96d732ddcb286606a34542f298d21ea6d71c414a6568429"
+      ]
+    },
+    {
+      "id": "sha256:a289fd50915fb3a2a481c5b219b0bc69b8f442b802bf9cce98dfeaa26b642bd8",
+      "repo_digests": [
+        "semdrift-phase3-full-417576e9-gateway-direct@sha256:a289fd50915fb3a2a481c5b219b0bc69b8f442b802bf9cce98dfeaa26b642bd8",
+        "semdrift-phase3-full-417576e9-gateway-ts@sha256:a289fd50915fb3a2a481c5b219b0bc69b8f442b802bf9cce98dfeaa26b642bd8",
+        "semdrift-phase3-preflight-417576e9-gateway-direct@sha256:a289fd50915fb3a2a481c5b219b0bc69b8f442b802bf9cce98dfeaa26b642bd8",
+        "semdrift-phase3-preflight-417576e9-gateway-ts@sha256:a289fd50915fb3a2a481c5b219b0bc69b8f442b802bf9cce98dfeaa26b642bd8"
+      ]
+    },
+    {
+      "id": "sha256:cef61edb626278de4ad675f94198a451c886f5cbf27497c2487e85229bed77f7",
+      "repo_digests": [
+        "semdrift-phase3-full-417576e9-capture-init@sha256:cef61edb626278de4ad675f94198a451c886f5cbf27497c2487e85229bed77f7",
+        "semdrift-phase3-full-417576e9-gateway-proxy@sha256:cef61edb626278de4ad675f94198a451c886f5cbf27497c2487e85229bed77f7",
+        "semdrift-phase3-full-417576e9-ml-proxy@sha256:cef61edb626278de4ad675f94198a451c886f5cbf27497c2487e85229bed77f7",
+        "semdrift-phase3-full-417576e9-order-proxy@sha256:cef61edb626278de4ad675f94198a451c886f5cbf27497c2487e85229bed77f7",
+        "semdrift-phase3-preflight-417576e9-capture-init@sha256:cef61edb626278de4ad675f94198a451c886f5cbf27497c2487e85229bed77f7",
+        "semdrift-phase3-preflight-417576e9-gateway-proxy@sha256:cef61edb626278de4ad675f94198a451c886f5cbf27497c2487e85229bed77f7",
+        "semdrift-phase3-preflight-417576e9-ml-proxy@sha256:cef61edb626278de4ad675f94198a451c886f5cbf27497c2487e85229bed77f7",
+        "semdrift-phase3-preflight-417576e9-order-proxy@sha256:cef61edb626278de4ad675f94198a451c886f5cbf27497c2487e85229bed77f7"
+      ]
+    }
+  ],
+  "total_wall_ms_including_cleanup": 1333369.2099580076
+}

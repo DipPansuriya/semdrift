@@ -1,0 +1,45 @@
+openapi: 3.1.0
+info:
+  title: SemDrift strict static baseline
+  version: 0.1.0
+paths:
+  /orders/{order_id}:
+    parameters:
+      - {name: order_id, in: path, required: true, schema: {type: string}}
+    get:
+      operationId: getOrder
+      responses:
+        "200":
+          description: Synthetic order with strict scalar constraints
+          content:
+            application/json:
+              schema:
+                $ref: "../../benchmark/contracts/strict-responses.schema.json#/$defs/order-kotlin"
+  /predict:
+    post:
+      operationId: predict
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "../../benchmark/contracts/strict-responses.schema.json#/$defs/order-kotlin"
+      responses:
+        "200":
+          description: Deterministic prediction with bounded risk score
+          content:
+            application/json:
+              schema:
+                $ref: "../../benchmark/contracts/strict-responses.schema.json#/$defs/ml-python"
+  /orders/{order_id}/quote:
+    parameters:
+      - {name: order_id, in: path, required: true, schema: {type: string}}
+    get:
+      operationId: getQuote
+      responses:
+        "200":
+          description: Aggregated order and prediction with strict scalar constraints
+          content:
+            application/json:
+              schema:
+                $ref: "../../benchmark/contracts/strict-responses.schema.json#/$defs/gateway-ts"

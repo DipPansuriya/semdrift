@@ -1,0 +1,58 @@
+services:
+  order-kotlin:
+    environment:
+      SEMDRIFT_SEED: "${SEMDRIFT_SEED:-20261206}"
+    build:
+      context: .
+      dockerfile: services/order-kotlin/Dockerfile
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--max-time", "2", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+
+  ml-python:
+    build:
+      context: .
+      dockerfile: services/ml-python/Dockerfile
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+
+  gateway-ts:
+    build:
+      context: .
+      dockerfile: services/gateway-ts/Dockerfile
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      ORDER_URL: http://order-kotlin:8080
+      ML_URL: http://ml-python:8080
+      SEMDRIFT_SEED: "${SEMDRIFT_SEED:-20261206}"
+    ports:
+      - "127.0.0.1:${SEMDRIFT_PORT:-8080}:8080"
+    depends_on:
+      order-kotlin:
+        condition: service_healthy
+      ml-python:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health', {signal: AbortSignal.timeout(2000)}).then(r => {if (!r.ok) process.exit(1)}).catch(e => {console.error(e); process.exit(1)})"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
