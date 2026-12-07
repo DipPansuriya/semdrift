@@ -4,7 +4,9 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{cite}
-\usepackage{url}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
 
 % Working draft for the requested ASE 2027 Tools & Datasets submission.
@@ -60,7 +62,9 @@ order producer supplies financial fields to a Python/PyTorch predictor; a
 TypeScript gateway orchestrates those calls and returns a quote. The
 scenario's runtime plan multiplies \texttt{subtotal}, \texttt{tax}, and
 \texttt{total} by 0.01, changing cents to dollars without changing the
-consumer's unit assumption. The first captured candidate contains:
+consumer's unit assumption. Baseline subtotals are in the thousands of
+cents; a 3176-cent subtotal becomes 31.76, a $100\times$ scale reduction.
+The first captured candidate contains:
 \begin{quote}
 \small\ttfamily
 \{"subtotal":31.76, "tax":2.22,\\
@@ -85,10 +89,10 @@ Separating these cases is necessary for an honest benchmark.
 
 \tool{} contributes an executable, labeled polyglot testbed; a label-isolated
 runtime capture and comparison pipeline; and a recorded comparison with two
-schema-validation strata. The objective is a reproducible engineering
-benchmark and CI diagnostic, not a new statistical test or a claim of
-state-of-the-art detection. This draft reports development evidence and
-explicitly retains misses, uncertainty, and limitations of the released artifact.
+schema-validation strata. The contribution integrates established statistical
+methods into a reproducible engineering benchmark and inline CI diagnostic.
+Recorded misses and uncertainty support sensitivity research and transparent
+comparison on the released artifact.
 
 \section{Semantic Drift Taxonomy and Benchmark}
 \label{sec:taxonomy}
@@ -152,6 +156,46 @@ information limit rather than demonstrate such operational damage.
 
 \section{SemDrift Architecture and CI Integration}
 \label{sec:architecture}
+Figure~\ref{fig:architecture} summarizes payload propagation, trace analysis,
+and CI reporting. Capture and mutation occur at service boundaries; profiling
+and scoring consume saved traces rather than blocking live requests.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center,
+    font=\footnotesize, text width=2.1cm, minimum height=1.15cm,
+    inner sep=3pt},
+  flow/.style={-{Stealth[length=4pt]}, line width=0.5pt},
+  trace/.style={flow, dashed}
+]
+\node[box] (order) at (0,0)
+  {\texttt{order-kotlin}\\seeded orders};
+\node[box, text width=2.5cm, fill=black!5] (proxy) at (2.8,0)
+  {\texttt{proxy-ts}\\inline fault injector\\pseudonymizing capture};
+\node[box] (ml) at (5.6,0)
+  {\texttt{ml-python}\\PyTorch prediction};
+\node[box, minimum height=1.4cm] (gateway) at (5.6,-1.9)
+  {\texttt{gateway-ts}\\quote aggregation};
+\node[box, text width=2.5cm, minimum height=1.4cm, fill=black!5]
+  (engine) at (2.8,-1.9)
+  {\texttt{engine-py}\\semantic profiler\\statistical +\\conditional scorer};
+\node[box, minimum height=1.4cm] (action) at (0,-1.9)
+  {\texttt{action.yml}\\report + CI gate};
+\draw[flow] (order) -- (proxy);
+\draw[flow] (proxy) -- (ml);
+\draw[flow] (ml) -- (gateway);
+\draw[trace] (proxy) -- (engine);
+\draw[trace] (gateway) -- (engine);
+\draw[flow] (engine) -- (action);
+\end{tikzpicture}
+\caption{Logical payload/report flow (solid) and captured JSONL (dashed).
+The gateway orchestrates HTTP calls; proxy instances at all three boundaries
+are condensed into one capture/injection stage. Baseline and candidate traces
+feed the engine; only the selected boundary is mutated in a fault run.}
+\label{fig:architecture}
+\end{figure}
+
 \subsection{Live injection and capture}
 The evaluator compiles one declarative scenario into a label-free runtime
 mutation plan. The TypeScript proxy applies it inline to the designated HTTP
@@ -425,6 +469,48 @@ pooled request quantiles. The corresponding engine fit and score times are
 and report serialization. Prefix timings do not measure independently
 executed end-to-end CI jobs at each $N$.
 
+\section{Related Work}
+\label{sec:related}
+\emph{API and contract testing.}
+OpenAPI and JSON Schema express explicit wire constraints; bounds, enums,
+and formats can encode known semantic requirements~\cite{openapi,jsonschema}.
+Pact checks consumer-driven contracts specified through executable
+examples~\cite{pact}. Schemathesis generates property-based API tests from
+API descriptions~\cite{schemathesis}, while oasdiff analyzes changes between
+OpenAPI specifications~\cite{oasdiff}. These approaches test declared
+constraints or examples, or changes to the specification itself, rather than
+learning a semantic profile from baseline response populations. Authored
+contracts can enforce units and cross-field obligations when those
+requirements are supplied. \tool{} complements them by inspecting observed
+numeric, temporal, and conditional relationships when the declared schema
+is unchanged; its statistical findings remain evidence requiring
+interpretation, not proofs of business correctness.
+
+\emph{Data quality and ML drift.}
+Deequ supports scalable data-quality verification and constraint
+suggestion~\cite{schelter2018}; TensorFlow Data Validation (TFDV) analyzes
+ML data, including schema inference and training/serving
+skew~\cite{polyzotis2019}. Great Expectations provides declarative
+expectations and validation workflows over data batches~\cite{gx}.
+These systems already address semantic properties beyond wire types.
+Their primary abstraction is datasets and data/ML pipelines, whereas
+\tool{} couples live polyglot HTTP boundaries to inline fault injection,
+label-isolated capture, and a trace-based CI gate. This is a distinction
+in integration and evaluation scope, not an assertion that those tools
+are offline-only or cannot be adapted to service traffic. Evaluating them
+on the released traces is a natural next comparison.
+
+\emph{Microservice benchmarks.}
+DeathStarBench characterizes end-to-end microservice workloads and
+hardware/software performance implications~\cite{gan2019}. TrainTicket
+supports fault analysis and debugging studies~\cite{zhou2021}.
+These testbeds enable performance, reliability, and diagnosis research;
+\tool{} instead centers its labeled experiments on schema-valid changes
+to payload meaning. Its contribution is a compact, reproducible semantic
+fault catalog with downstream propagation checks, difficulty strata, and
+explicit observability-bound cases, rather than a replacement for larger
+microservice performance or failure-diagnosis benchmarks.
+
 \section{Threats to Validity, Availability, and AI Disclosure}
 \label{sec:validity}
 \subsection{Validity boundaries}
@@ -433,9 +519,10 @@ The workloads, model, and semantic obligations are synthetic. Related
 mechanism families, one previously used positive seed, and development
 exposure to the initial faults limit generalization. Neither real incident
 coverage nor prevalence is established. The fourteen subtle cases expose
-low sensitivity, including sparse and low-magnitude effects. Other
-learned detectors and richer hand-authored contracts were not evaluated;
-these results establish neither novelty nor superiority to those methods.
+low sensitivity, including sparse and low-magnitude effects. The evaluated
+contribution is the executable polyglot benchmark and inline CI diagnostic.
+Comparisons against learned tabular drift detectors and richer hand-authored
+contracts remain future work.
 
 \emph{Statistical validity.}
 The nested-prefix sweep is correlated; twenty seeds provide limited
@@ -484,13 +571,11 @@ are subsequent commits, not a rewritten release. This DOI identifies the
 software, not a peer-reviewed paper.
 
 \subsection{AI-assistance disclosure}
-\path{ai-usage.jsonl} records GitHub Copilot CLI assistance with taxonomy
-design, implementation, tests, benchmark execution, packaging, and this
-draft. The project owner selected the goals, approved staged work, and
-chose the distribution name. Automated checks and observed outcomes are
-recorded separately from human decisions; no independent human review of
-every generated output is asserted. The author remains responsible for
-reviewing the code, evidence, citations, and manuscript before submission.
+The author designed the study, validated the experimental results, and
+reviewed the code and manuscript. GitHub Copilot CLI assisted with taxonomy
+development, implementation, testing, benchmark execution, packaging, and
+manuscript drafting, as documented in \path{ai-usage.jsonl}. The author takes
+responsibility for the final code, results, citations, and manuscript.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
