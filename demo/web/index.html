@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SemDrift | Browser Demo Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="mark">S</span> SemDrift <span class="studio">DEMO STUDIO</span></div>
+    <div class="header-meta"><span id="mode" class="badge">Loading evidence</span><span class="badge quiet">LOCAL ENGINE &middot; SAVED HTTP TRACES</span></div>
+  </header>
+  <nav aria-label="Demo views">
+    <button data-view="1" class="active"><span>1</span> Silent failure</button>
+    <button data-view="2"><span>2</span> Run the engine</button>
+    <button data-view="3"><span>3</span> CI summary</button>
+    <button data-view="4"><span>4</span> Benchmark</button>
+    <button data-view="5"><span>5</span> Reproduce</button>
+  </nav>
+  <main>
+    <div id="error" role="alert" hidden></div>
+    <section class="view" id="view-1">
+      <div class="heading"><div><p class="eyebrow">01 / THE CONTRACT STILL PASSES</p><h1>Same JSON types. Different meaning.</h1></div><button id="live-button" class="secondary">Ping Live Gateway</button></div>
+      <p class="subtitle">A cents-to-dollars change crosses a Kotlin / Python / TypeScript boundary.</p>
+      <div class="panel architecture">
+        <svg viewBox="0 0 1260 132" role="img" aria-label="Order producer to proxy, ML prediction, gateway, semantic engine, and CI gate">
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z"/></marker></defs>
+          <g class="diagram-lines"><path d="M195 53 H222"/><path d="M400 53 H427"/><path d="M605 53 H632"/><path d="M810 53 H837" class="dashed"/><path d="M1015 53 H1042"/><path d="M310 90 V112 H925 V90" class="dashed"/></g>
+          <g class="diagram-nodes">
+            <rect x="15" y="12" width="180" height="78"/><rect x="220" y="12" width="180" height="78"/>
+            <rect x="425" y="12" width="180" height="78"/><rect x="630" y="12" width="180" height="78"/>
+            <rect x="835" y="12" width="180" height="78"/><rect x="1040" y="12" width="205" height="78"/>
+          </g>
+          <g class="diagram-text">
+            <text x="105" y="45">order-kotlin</text><text x="310" y="45">proxy-ts</text>
+            <text x="515" y="45">ml-python</text><text x="720" y="45">gateway-ts</text>
+            <text x="925" y="45">engine-py</text><text x="1142" y="45">action.yml</text>
+            <text class="detail" x="105" y="69">seeded orders</text><text class="detail" x="310" y="69">inject + capture</text>
+            <text class="detail" x="515" y="69">PyTorch prediction</text><text class="detail" x="720" y="69">quote aggregation</text>
+            <text class="detail" x="925" y="69">profile + compare</text><text class="detail" x="1142" y="69">report + gate</text>
+          </g>
+        </svg>
+        <p class="caption">Logical data flow; gateway orchestrates HTTP. Proxy instances are condensed; dashed lines carry captured JSONL.</p>
+      </div>
+      <div class="two-col payloads">
+        <article class="panel"><div class="card-title"><h2>Baseline example</h2><span id="baseline-http" class="badge">Loading</span></div><p class="muted">Thousands of cents</p><pre id="baseline-payload"></pre><div class="prediction">Recorded PyTorch prediction <strong id="baseline-prediction">...</strong></div></article>
+        <article class="panel accent"><div class="card-title"><h2>SD-UNIT-001</h2><span id="candidate-http" class="badge">Loading</span></div><p class="muted">Cents &rarr; dollars; unchanged consumer assumption</p><pre id="candidate-payload"></pre><div class="prediction">Recorded PyTorch prediction <strong id="prediction">...</strong></div></article>
+      </div>
+      <div class="bottom-line"><div id="schema-badges" class="badges"></div><span class="caption">Independent populations, not paired before/after order IDs.</span></div>
+      <p id="live-status" class="caption">Saved Phase 3 Trace Replay. Live gateway ping is optional and separate from scoring.</p>
+    </section>
+
+    <section class="view" id="view-2" hidden>
+      <div class="heading"><div><p class="eyebrow">02 / REAL INSTALLED ENGINE</p><h1>Fit a baseline. Score a candidate.</h1></div><button id="run-button" class="primary run-button">Run fit + score</button></div>
+      <div class="tabs" aria-label="Scoring scenarios">
+        <button data-scenario="benign" class="selected">Benign 500 / 500</button>
+        <button data-scenario="unit">100&times; monetary shift</button>
+        <button data-scenario="conditional">Balanced status swap</button>
+      </div>
+      <div id="score-status" class="result-banner neutral" role="status">Not run yet. Each click executes a fresh CLI comparison.</div>
+      <pre id="commands" class="commands">Choose a scenario, then run the installed semdrift-contracts 0.1.0 engine.</pre>
+      <div class="two-col score-grid">
+        <article class="panel"><h2>Statistical evidence</h2><p class="caption">Read from this run's report.json; DKW is a bound, not an exact KS p-value.</p><div id="evidence" class="empty">No scoring result yet.</div><div id="score-schemas" class="badges"></div></article>
+        <article class="panel"><h2 id="chart-title">Captured subtotal distributions</h2><div class="legend"><span class="baseline-dot">Baseline</span><span class="candidate-dot">Candidate</span></div><div id="chart" class="empty">The chart uses the actual saved samples.</div><div id="group-counts" class="caption"></div></article>
+      </div>
+      <div class="bottom-line"><span id="run-id" class="caption">Separate matching baselines are used for benign and fault experiments.</span><button id="report-download" class="secondary" disabled>Download real JSON report</button></div>
+    </section>
+
+    <section class="view" id="view-3" hidden>
+      <div class="heading"><div><p class="eyebrow">03 / INTEGRATION WITHOUT A MOCK REPORT</p><h1>Turn evidence into a CI decision.</h1></div><button id="summary-run" class="primary run-button">Run monetary example</button></div>
+      <p class="subtitle">Actual CLI-generated Markdown, rendered locally. This is not a hosted Actions run.</p>
+      <div class="summary-layout">
+        <article class="github-card"><div class="github-header"><span>Actions / semantic-contract / Job summary</span><span id="job-badge" class="badge">NOT RUN</span></div><div id="markdown" class="markdown"><p>Run the monetary example to generate the summary.</p></div></article>
+        <aside class="panel gate-notes"><h2>The gate</h2><div class="gate-row"><span class="badge bad">EXIT 1</span><p>High-severity drift blocks the configured step.</p></div><div class="gate-row"><span class="badge good">EXIT 0</span><p>No blocking findings. Medium findings can remain visible.</p></div><div class="gate-row"><span class="badge warn">EXIT 2</span><p>Invalid or inconclusive input fails, never a silent pass.</p></div><p class="caption">Require the workflow check in branch protection to block merging. No automatic PR comment is posted.</p><button id="summary-download" class="secondary" disabled>Download actual summary.md</button></aside>
+      </div>
+    </section>
+
+    <section class="view" id="view-4" hidden>
+      <div class="heading"><div><p class="eyebrow">04 / RECORDED PHASE 3 RESULTS &middot; N = 500</p><h1>Complementary checks. Honest limits.</h1></div><span class="badge quiet">CSV-BACKED &middot; NOT RERUN HERE</span></div>
+      <div id="metric-cards" class="three-col"></div>
+      <div class="two-col benchmark-grid">
+        <article class="panel"><h2>Detection by difficulty</h2><div id="strata"></div><p class="caption">Subtle faults remain an open sensitivity challenge.</p></article>
+        <article class="panel"><h2>Why combine both?</h2><div id="complementarity"></div><p class="caption">Sparse risk contamination: five changed target orders, not fifteen independent faults.</p></article>
+      </div>
+      <div class="two-col">
+        <article class="panel compact"><h2>Benign seed sweep</h2><div id="fpr" class="big-stat"></div><p id="wilson" class="caption"></p></article>
+        <article class="panel compact"><h2>Paired proxy-chain overhead</h2><div id="latency" class="big-stat"></div><p class="caption">Medians of run-level delta quantiles; shared local host, not production latency.</p></article>
+      </div>
+      <p class="caption">Source: eval/results/phase3-v1/ &middot; benchmark counts any drift, unlike the high-only gate above.</p>
+    </section>
+
+    <section class="view" id="view-5" hidden>
+      <div class="heading"><div><p class="eyebrow">05 / EXECUTABLE BENCHMARK + CI DIAGNOSTIC</p><h1>Reproduce it. Challenge it. Extend it.</h1></div><span class="badge good">APACHE-2.0</span></div>
+      <div class="two-col finish-grid">
+        <article class="panel"><h2>Keep the interpretation precise</h2><div class="limit"><span>01</span><div><h3>Nested prefixes</h3><p>N = 50, 100, 500 reuse captures; not independent sweeps.</p></div></div><div class="limit"><span>02</span><div><h3>Finite evidence</h3><p>Zero observed alerts does not establish zero population FPR.</p></div></div><div class="limit"><span>03</span><div><h3>Local shared-host timing</h3><p>Neither production concurrency nor hosted-runner latency.</p></div></div><div class="limit"><span>04</span><div><h3>Pseudonymization</h3><p>Not universal anonymity; real traffic needs separate governance.</p></div></div></article>
+        <article class="panel"><h2>Get started</h2><div class="copy-label"><span>Python 3.11-3.13</span><button data-copy="install" class="text-button">Copy</button></div><pre id="install"></pre><div class="copy-label"><span>Integration-test captures &rarr; CI gate</span><button data-copy="workflow" class="text-button">Copy</button></div><pre id="workflow"></pre><div id="artifact-links" class="artifact-links"></div><p id="copy-status" class="caption" role="status"></p></article>
+      </div>
+      <p class="closing">The schema is necessary. It is not the whole contract.</p>
+    </section>
+  </main>
+  <footer><span>SemDrift &middot; version <span id="version">...</span></span><span id="progress">View 1 of 5</span><span>Keys 1&ndash;5 or arrow keys &middot; Run buttons execute real comparisons</span></footer>
+  <dialog id="live-dialog"><div class="card-title"><h2>Live gateway response</h2><button id="close-live" class="secondary">Close</button></div><p class="caption">One real request; the 500-sample demonstrations still use saved captures.</p><pre id="live-payload"></pre></dialog>
+</body>
+</html>

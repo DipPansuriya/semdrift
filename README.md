@@ -24,6 +24,8 @@ Source: [DipPansuriya/semdrift](https://github.com/DipPansuriya/semdrift).
 - [Live capture proxy, fault injector, privacy policy, and timing methodology](detector/proxy-ts/README.md)
 - [Phase 3 evaluation protocol, metrics, and threats to validity](eval/README.md)
 - [IEEE conference paper draft](paper/semdrift_paper.tex) and [bibliography](paper/references.bib)
+- [Browser Demo Studio and recording kits](demo/README.md)
+- [Four-minute browser narration](docs/demo/browser-narration.md)
 
 ## Detector quickstart (no Docker required)
 
@@ -291,13 +293,18 @@ mkdir -p artifacts/paper
   --outdir ../artifacts/paper semdrift_paper.tex)
 ```
 
-The locally verified PDF is `artifacts/paper/semdrift_paper.pdf`: four pages
-including six references. Table rows are checked against the recorded CSVs.
+The locally verified PDF is `artifacts/paper/semdrift_paper.pdf`: five pages
+including fourteen references. Table rows are checked against the recorded CSVs.
 The draft explicitly distinguishes benchmark any-drift decisions from the
 Action's later high-severity gate. It links the published package and software
 archive, while distinguishing hosted packaging checks from the local benchmark.
-The final venue CFP, anonymity rules, and artifact
-availability requirements still need checking before submission.
+As checked on December 7, 2026, the [official ASE 2027 homepage](https://conf.researchr.org/home/ase-2027)
+confirms October 24-28, 2027 in El Paso and lists only Research Papers.
+The intended Tools & Datasets track's CFP, page limit/template, submission
+deadlines, anonymity, video, and artifact requirements remain unverified.
+The Research Track and dates pages returned a CAPTCHA during this check;
+do not apply another track's rules to this draft or treat the current
+five-page IEEE format as confirmed submission compliance.
 
 Kind, held-out production evaluation, and peer-reviewed publication remain
 deferred. The Zenodo DOI identifies the software release, not an accepted paper.
