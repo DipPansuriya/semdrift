@@ -13,6 +13,13 @@ Source: [DipPansuriya/semdrift](https://github.com/DipPansuriya/semdrift).
 [GitHub release](https://github.com/DipPansuriya/semdrift/releases/tag/v0.1.0) |
 [Zenodo DOI: 10.5281/zenodo.24918729](https://doi.org/10.5281/zenodo.24918729)
 
+**Research snapshot:** [`artifact-v1.0`](https://github.com/DipPansuriya/semdrift/releases/tag/artifact-v1.0)
+contains the original evidence, exact-localization analysis, five-seed
+replication, and revised manuscript. This artifact version is separate from
+the unchanged `semdrift-contracts==0.1.0` engine; it does not republish PyPI
+or move the original software tag. `CITATION.cff` describes the research
+snapshot; the software DOI above continues to identify the original release.
+
 - [Fault model and implemented 50-scenario taxonomy](docs/fault-model.md)
 - [Fault catalog schema](benchmark/schema/fault-catalog.schema.json)
 - [First ten faults and paired fixtures](benchmark/faults/representative.yaml)
