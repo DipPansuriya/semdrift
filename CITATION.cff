@@ -4,6 +4,7 @@ type: software
 title: "SemDrift: Polyglot Semantic Contract Drift Detector and Benchmark"
 version: artifact-v1.0
 date-released: "2026-12-08"
+doi: "10.5281/zenodo.24962820"
 repository-code: "https://github.com/DipPansuriya/semdrift"
 authors:
   - family-names: Pansuriya

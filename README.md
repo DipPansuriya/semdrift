@@ -19,6 +19,12 @@ replication, and revised manuscript. This artifact version is separate from
 the unchanged `semdrift-contracts==0.1.0` engine; it does not republish PyPI
 or move the original software tag. `CITATION.cff` describes the research
 snapshot; the software DOI above continues to identify the original release.
+**Cite the research artifact:** [10.5281/zenodo.24962820](https://doi.org/10.5281/zenodo.24962820).
+Zenodo archives all 5,125 tagged source/evidence files at commit
+`0526ddb00f750e50281e730838da6b08fc91eb27`, including the full synthetic traces.
+The release assets provide source/PDF checksums and a release manifest.
+DOI-bearing citation and manuscript updates follow the immutable tag; the
+attached PDF's source commit is recorded separately in that manifest.
 
 - [Fault model and implemented 50-scenario taxonomy](docs/fault-model.md)
 - [Fault catalog schema](benchmark/schema/fault-catalog.schema.json)
@@ -120,10 +126,12 @@ also built and tested the distribution on GitHub before publishing to PyPI
 through Trusted Publishing. This is not a hosted benchmark or a standalone
 invocation of the complete composite Action.
 See [LICENSE](LICENSE) (Apache-2.0) and [CITATION.cff](CITATION.cff).
-The version-specific software DOI is
+The original version-specific software DOI is
 [10.5281/zenodo.24918729](https://doi.org/10.5281/zenodo.24918729).
-The archived tag predates DOI assignment; citation and manuscript updates are
-subsequent commits on `main`, without moving the release tag.
+It predates the localization and five-seed additions; cite the
+[`artifact-v1.0` research DOI](https://doi.org/10.5281/zenodo.24962820)
+for those results. Both archived tags predate their DOI assignment; citation
+and manuscript updates are subsequent commits on `main`, without moving tags.
 
 ## Run the three services
 
