@@ -1,0 +1,15 @@
+{
+  "version": "0.1",
+  "target": {
+    "service": "ml-python",
+    "operation_id": "predict",
+    "response_status": 200
+  },
+  "mutations": [
+    {
+      "op": "set",
+      "path": "/risk_score",
+      "value": 0.5
+    }
+  ]
+}

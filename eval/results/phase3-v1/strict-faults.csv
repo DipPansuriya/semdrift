@@ -1,0 +1,22 @@
+fault_id,n,category,target_boundary,changed_responses,exposed,strict_detected,rejected_boundary_responses,constraints,semdrift_detected
+SD-DIST-009,50,distribution_range,order-kotlin,1,True,True,3,"[""maximum=1""]",False
+SD-DIST-009,100,distribution_range,order-kotlin,2,True,True,6,"[""maximum=1""]",False
+SD-DIST-009,500,distribution_range,order-kotlin,5,True,True,15,"[""maximum=1""]",False
+SD-ENUM-006,50,enum_nullability,order-kotlin,50,True,True,100,"[""enum=[\""APPROVED\"", \""DECLINED\""]""]",True
+SD-ENUM-006,100,enum_nullability,order-kotlin,100,True,True,200,"[""enum=[\""APPROVED\"", \""DECLINED\""]""]",True
+SD-ENUM-006,500,enum_nullability,order-kotlin,500,True,True,1000,"[""enum=[\""APPROVED\"", \""DECLINED\""]""]",True
+SD-INV-005,50,cross_field_invariant,order-kotlin,50,True,True,100,"[""minimum=0""]",True
+SD-INV-005,100,cross_field_invariant,order-kotlin,100,True,True,200,"[""minimum=0""]",True
+SD-INV-005,500,cross_field_invariant,order-kotlin,500,True,True,1000,"[""minimum=0""]",True
+SD-TIME-001,50,temporal_format,order-kotlin,50,True,True,100,"[""format=\""date-time\""""]",True
+SD-TIME-001,100,temporal_format,order-kotlin,100,True,True,200,"[""format=\""date-time\""""]",True
+SD-TIME-001,500,temporal_format,order-kotlin,500,True,True,1000,"[""format=\""date-time\""""]",True
+SD-TIME-002,50,temporal_format,order-kotlin,50,True,True,100,"[""format=\""date-time\""""]",True
+SD-TIME-002,100,temporal_format,order-kotlin,100,True,True,200,"[""format=\""date-time\""""]",True
+SD-TIME-002,500,temporal_format,order-kotlin,500,True,True,1000,"[""format=\""date-time\""""]",True
+SD-TIME-009,50,temporal_format,order-kotlin,50,True,True,100,"[""format=\""date-time\""""]",True
+SD-TIME-009,100,temporal_format,order-kotlin,100,True,True,200,"[""format=\""date-time\""""]",True
+SD-TIME-009,500,temporal_format,order-kotlin,500,True,True,1000,"[""format=\""date-time\""""]",True
+SD-UNIT-007,50,unit_scale,ml-python,50,True,True,100,"[""maximum=1""]",True
+SD-UNIT-007,100,unit_scale,ml-python,100,True,True,200,"[""maximum=1""]",True
+SD-UNIT-007,500,unit_scale,ml-python,500,True,True,1000,"[""maximum=1""]",True

@@ -51,6 +51,16 @@ Invalid/inconclusive input exits 2, never a clean pass. The CLI defaults to
 blocking medium and high findings; `--fail-on high` matches the Action default.
 For an editable source installation, use `pip install -e ./detector/engine-py`.
 
+| Context | Decision policy |
+|---|---|
+| CLI default (`--fail-on medium`) | Exit 1 for medium or high findings |
+| GitHub Action default (`fail-on: high`) | Exit 1 for high findings; medium-only drift remains visible and exits 0 |
+| Phase 3 benchmark | Count any drift at any of the three boundaries, regardless of the later CI severity gate |
+
+Benchmark precision/recall/F1 therefore do **not** measure the high-only
+Action's blocking performance. Invalid/inconclusive inputs exit 2 under
+either CLI/Action gate; benchmark inconclusive runs are explicit nonalerts.
+
 ### GitHub Action
 
 This workflow example runs the local Action in a checkout of this repository.
@@ -256,7 +266,11 @@ twenty benign seeds still has a 95% Wilson upper bound of about 16.11%.
 
 The completed run is in `eval/results/phase3-v1/`: 91 live captures, 630
 detector/run/sample-size decisions, all fifty scenarios exposed at every N,
-and matching source/artifact checksums. No detector thresholds were retuned.
+and recorded source/artifact checksums. No detector thresholds were retuned.
+[Provenance and pinned CSV hashes](eval/results/phase3-v1/PROVENANCE.md)
+identify the commit that first archived the results, not an execution revision:
+the execution SHA was not recorded, and that commit matches only 55/66 recorded
+source hashes.
 
 | Detector | N | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|
@@ -266,8 +280,14 @@ and matching source/artifact checksums. No detector thresholds were retuned.
 | SemDrift | 100 | 1.000 | 0.620 | 0.765 |
 | SemDrift | 500 | 1.000 | 0.660 | 0.795 |
 
-At N=500, SemDrift detected/localized 33/50 faults: 32/34 clear, 1/14 subtle
-and 0/2 observability-bound cases. Observable-only recall was 33/48 (68.75%).
+At N=500, SemDrift detected 33/50 faults: 32/34 clear, 1/14 subtle
+and 0/2 observability-bound cases. Each detection alerted at the injected
+boundary and covered every mutated path. Strict equality between the flagged
+and mutated path sets holds for **19/50** faults; relational findings can also
+flag unchanged contextual fields. The original `target_localized` column
+measures any target-path overlap, not exact localization. The post-hoc
+[localization tables](eval/results/phase3-v1/localization.csv) separate these
+definitions. Observable-only recall was 33/48 (68.75%).
 Misses include small/sparse changes, hour/minute truncation, cross-level
 latency equality and a strictly positive update-delay constraint. Strict
 validation caught rare out-of-range risk contamination that SemDrift missed:
@@ -281,6 +301,30 @@ median three-boundary engine scoring was **38.15 ms**. These are medians of
 run-level statistics on a shared host, not pooled quantiles or production
 guarantees. Full per-category/all-N tables are in `metrics.csv`, with FPR and
 latency tables in the same results directory.
+
+### Positive-workload replication
+
+The [replication protocol](eval/README.md#five-seed-positive-replication)
+adds four predeclared positive seeds at N=500, retaining the original
+seed as the fifth run. Each new seed receives fresh live captures for all
+fifty faults. Scoring-core, configuration, catalog, and service/proxy hashes
+are checked against the frozen evidence.
+Per-seed metrics use the **same twenty original benign controls**, not
+one hundred new negatives. The runner exports mean, sample standard
+deviation, min/max, stratum results, and per-fault localization stability.
+
+The [completed five-seed results](eval/results/phase3-multiseed/multiseed-summary.csv)
+give **recall 0.660 ± 0.000** and **F1 0.795 ± 0.000** (sample SD);
+observed ranges are 0.660–0.660 and 0.795–0.795. Every seed detects the
+same 33 faults: 32/34 clear, 1/14 subtle, and 0/2 observability-bound.
+Boundary hits/full-path coverage remain 33/50 and exact field-set equality
+19/50. Baseline numerical/time populations differ across seeds; unchanged
+binary decisions do not imply zero uncertainty or production generalization.
+
+```sh
+detector/engine-py/.venv/bin/python -m eval.run_multiseed \
+  --output-dir eval/results/reproduction-multiseed-1
+```
 
 ## Build the paper draft
 
@@ -298,6 +342,12 @@ including fourteen references. Table rows are checked against the recorded CSVs.
 The draft explicitly distinguishes benchmark any-drift decisions from the
 Action's later high-severity gate. It links the published package and software
 archive, while distinguishing hosted packaging checks from the local benchmark.
+For a review PDF, change `\anonymousfalse` to `\anonymoustrue` at the top
+of `paper/semdrift_paper.tex`. This hides the author, identifying
+repository/package links, DOI, archival commit, citation metadata references,
+and identifying AI-log details while retaining a generic AI-assistance
+disclosure. It does **not** sanitize a separately submitted source archive,
+Git history, raw logs, or their identifying provenance.
 As checked on December 7, 2026, the [official ASE 2027 homepage](https://conf.researchr.org/home/ase-2027)
 confirms October 24-28, 2027 in El Paso and lists only Research Papers.
 The intended Tools & Datasets track's CFP, page limit/template, submission

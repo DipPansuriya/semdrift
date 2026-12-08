@@ -1,0 +1,25 @@
+{
+  "version": "0.1",
+  "target": {
+    "service": "gateway-ts",
+    "operation_id": "getQuote",
+    "response_status": 200
+  },
+  "mutations": [
+    {
+      "op": "map_values",
+      "path": "/routing_bucket",
+      "mappings": [
+        {
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "from": "B",
+          "to": "A"
+        }
+      ],
+      "on_unmapped": "keep"
+    }
+  ]
+}

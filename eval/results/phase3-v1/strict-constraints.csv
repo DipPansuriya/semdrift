@@ -1,0 +1,49 @@
+fault_id,n,boundary,instance_path,keyword,constraint,validator_schema_path,violations
+SD-DIST-009,50,gateway-ts,/order/risk_score,maximum,1,/properties/order/properties/risk_score/maximum,1
+SD-DIST-009,50,gateway-ts,/prediction/risk_score,maximum,1,/properties/prediction/properties/risk_score/maximum,1
+SD-DIST-009,50,ml-python,/risk_score,maximum,1,/properties/risk_score/maximum,1
+SD-DIST-009,50,order-kotlin,/risk_score,maximum,1,/properties/risk_score/maximum,1
+SD-DIST-009,100,gateway-ts,/order/risk_score,maximum,1,/properties/order/properties/risk_score/maximum,2
+SD-DIST-009,100,gateway-ts,/prediction/risk_score,maximum,1,/properties/prediction/properties/risk_score/maximum,2
+SD-DIST-009,100,ml-python,/risk_score,maximum,1,/properties/risk_score/maximum,2
+SD-DIST-009,100,order-kotlin,/risk_score,maximum,1,/properties/risk_score/maximum,2
+SD-DIST-009,500,gateway-ts,/order/risk_score,maximum,1,/properties/order/properties/risk_score/maximum,5
+SD-DIST-009,500,gateway-ts,/prediction/risk_score,maximum,1,/properties/prediction/properties/risk_score/maximum,5
+SD-DIST-009,500,ml-python,/risk_score,maximum,1,/properties/risk_score/maximum,5
+SD-DIST-009,500,order-kotlin,/risk_score,maximum,1,/properties/risk_score/maximum,5
+SD-ENUM-006,50,gateway-ts,/order/status,enum,"[""APPROVED"", ""DECLINED""]",/properties/order/properties/status/enum,50
+SD-ENUM-006,50,order-kotlin,/status,enum,"[""APPROVED"", ""DECLINED""]",/properties/status/enum,50
+SD-ENUM-006,100,gateway-ts,/order/status,enum,"[""APPROVED"", ""DECLINED""]",/properties/order/properties/status/enum,100
+SD-ENUM-006,100,order-kotlin,/status,enum,"[""APPROVED"", ""DECLINED""]",/properties/status/enum,100
+SD-ENUM-006,500,gateway-ts,/order/status,enum,"[""APPROVED"", ""DECLINED""]",/properties/order/properties/status/enum,500
+SD-ENUM-006,500,order-kotlin,/status,enum,"[""APPROVED"", ""DECLINED""]",/properties/status/enum,500
+SD-INV-005,50,gateway-ts,/order/tax,minimum,0,/properties/order/properties/tax/minimum,50
+SD-INV-005,50,order-kotlin,/tax,minimum,0,/properties/tax/minimum,50
+SD-INV-005,100,gateway-ts,/order/tax,minimum,0,/properties/order/properties/tax/minimum,100
+SD-INV-005,100,order-kotlin,/tax,minimum,0,/properties/tax/minimum,100
+SD-INV-005,500,gateway-ts,/order/tax,minimum,0,/properties/order/properties/tax/minimum,500
+SD-INV-005,500,order-kotlin,/tax,minimum,0,/properties/tax/minimum,500
+SD-TIME-001,50,gateway-ts,/order/created_at,format,date-time,/properties/order/properties/created_at/format,50
+SD-TIME-001,50,order-kotlin,/created_at,format,date-time,/properties/created_at/format,50
+SD-TIME-001,100,gateway-ts,/order/created_at,format,date-time,/properties/order/properties/created_at/format,100
+SD-TIME-001,100,order-kotlin,/created_at,format,date-time,/properties/created_at/format,100
+SD-TIME-001,500,gateway-ts,/order/created_at,format,date-time,/properties/order/properties/created_at/format,500
+SD-TIME-001,500,order-kotlin,/created_at,format,date-time,/properties/created_at/format,500
+SD-TIME-002,50,gateway-ts,/order/created_at,format,date-time,/properties/order/properties/created_at/format,50
+SD-TIME-002,50,order-kotlin,/created_at,format,date-time,/properties/created_at/format,50
+SD-TIME-002,100,gateway-ts,/order/created_at,format,date-time,/properties/order/properties/created_at/format,100
+SD-TIME-002,100,order-kotlin,/created_at,format,date-time,/properties/created_at/format,100
+SD-TIME-002,500,gateway-ts,/order/created_at,format,date-time,/properties/order/properties/created_at/format,500
+SD-TIME-002,500,order-kotlin,/created_at,format,date-time,/properties/created_at/format,500
+SD-TIME-009,50,gateway-ts,/order/created_at,format,date-time,/properties/order/properties/created_at/format,50
+SD-TIME-009,50,order-kotlin,/created_at,format,date-time,/properties/created_at/format,50
+SD-TIME-009,100,gateway-ts,/order/created_at,format,date-time,/properties/order/properties/created_at/format,100
+SD-TIME-009,100,order-kotlin,/created_at,format,date-time,/properties/created_at/format,100
+SD-TIME-009,500,gateway-ts,/order/created_at,format,date-time,/properties/order/properties/created_at/format,500
+SD-TIME-009,500,order-kotlin,/created_at,format,date-time,/properties/created_at/format,500
+SD-UNIT-007,50,gateway-ts,/prediction/risk_score,maximum,1,/properties/prediction/properties/risk_score/maximum,50
+SD-UNIT-007,50,ml-python,/risk_score,maximum,1,/properties/risk_score/maximum,50
+SD-UNIT-007,100,gateway-ts,/prediction/risk_score,maximum,1,/properties/prediction/properties/risk_score/maximum,100
+SD-UNIT-007,100,ml-python,/risk_score,maximum,1,/properties/risk_score/maximum,100
+SD-UNIT-007,500,gateway-ts,/prediction/risk_score,maximum,1,/properties/prediction/properties/risk_score/maximum,500
+SD-UNIT-007,500,ml-python,/risk_score,maximum,1,/properties/risk_score/maximum,500

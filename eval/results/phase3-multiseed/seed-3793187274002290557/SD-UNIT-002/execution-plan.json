@@ -1,0 +1,15 @@
+{
+  "version": "0.1",
+  "target": {
+    "service": "gateway-ts",
+    "operation_id": "getQuote",
+    "response_status": 200
+  },
+  "mutations": [
+    {
+      "op": "scale",
+      "path": "/latency_ms",
+      "factor": 0.001
+    }
+  ]
+}

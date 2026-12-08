@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "target": {
+    "service": "ml-python",
+    "operation_id": "predict",
+    "response_status": 200
+  },
+  "mutations": [
+    {
+      "op": "copy",
+      "path": "/lower_bound",
+      "from": "/upper_bound"
+    },
+    {
+      "op": "copy",
+      "path": "/upper_bound",
+      "from": "/lower_bound"
+    }
+  ]
+}

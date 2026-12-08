@@ -51,8 +51,10 @@ detector/engine-py/.venv/bin/semdrift score candidate.jsonl \
   --profile baseline.profile.json --output candidate.report.json
 ```
 
-Exit codes: `0` no detected drift, `1` detected drift, `2` invalid input or
-inconclusive support. Inconclusive reports are persisted; malformed inputs are
+Exit codes: `0` no findings meeting the selected severity gate, `1` at least
+one finding meeting that gate, `2` invalid input or inconclusive support.
+Exit 0 is not synonymous with a `no_drift` report when using the high-only gate.
+Inconclusive reports are persisted; malformed inputs are
 reported on stderr. Profiles/reports are versioned, validated JSON, written
 atomically, and include baseline/candidate trace digests. A report contains all
 tested checks as well as severity-ranked findings, raw/adjusted p-values,
@@ -78,6 +80,12 @@ from the supplied baseline trace, compares the candidate trace, writes a GitHub
 job summary, and exposes JSON/Markdown paths. It does not post PR comments or
 require a write token. One invocation handles one service/operation boundary;
 use separate jobs or a matrix for multiple boundaries.
+
+The Phase 3 evaluation calls the scoring API and counts **any drift at any
+boundary**, including medium findings. It does not apply the Action's high-only
+gate. Inconclusive benchmark runs remain explicit nonalerts (positive misses),
+not clean negatives. Benchmark precision/recall/F1 are not measurements of
+high-only CI blocking performance.
 
 ## License and citation
 

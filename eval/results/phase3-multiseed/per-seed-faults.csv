@@ -1,0 +1,751 @@
+seed,fault_id,detector,stratum,exposed,changed_responses,detected,status,mutated_paths,flagged_paths,missing_paths,extra_paths,boundary_hit,field_exact,joint_exact,all_path_coverage,any_path_overlap,field_precision,field_recall
+20261206,SD-DIST-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-003,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-004,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-006,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-008,permissive,clear,True,485,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-009,permissive,subtle,True,5,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-005,permissive,clear,True,250,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-007,permissive,subtle,True,5,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-008,permissive,subtle,True,17,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-009,permissive,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-010,permissive,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-008,permissive,subtle,True,5,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-009,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-005,permissive,clear,True,499,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-006,permissive,subtle,True,487,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-007,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-008,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-009,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-010,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-008,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-009,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-003,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-004,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-006,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-007,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-008,strict,clear,True,485,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-009,strict,subtle,True,5,True,drift,,,,,,,,,,,
+20261206,SD-DIST-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-005,strict,clear,True,250,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-006,strict,clear,True,500,True,drift,,,,,,,,,,,
+20261206,SD-ENUM-007,strict,subtle,True,5,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-008,strict,subtle,True,17,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-009,strict,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-ENUM-010,strict,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-005,strict,clear,True,500,True,drift,,,,,,,,,,,
+20261206,SD-INV-006,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-007,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-008,strict,subtle,True,5,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-009,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-INV-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-001,strict,clear,True,500,True,drift,,,,,,,,,,,
+20261206,SD-TIME-002,strict,clear,True,500,True,drift,,,,,,,,,,,
+20261206,SD-TIME-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-005,strict,clear,True,499,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-006,strict,subtle,True,487,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-007,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-008,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-TIME-009,strict,clear,True,500,True,drift,,,,,,,,,,,
+20261206,SD-TIME-010,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-006,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-007,strict,clear,True,500,True,drift,,,,,,,,,,,
+20261206,SD-UNIT-008,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-009,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-UNIT-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+20261206,SD-DIST-001,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-DIST-002,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-DIST-003,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+20261206,SD-DIST-004,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+20261206,SD-DIST-005,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+20261206,SD-DIST-006,semdrift,subtle,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+20261206,SD-DIST-007,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+20261206,SD-DIST-008,semdrift,clear,True,485,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+20261206,SD-DIST-009,semdrift,subtle,True,5,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+20261206,SD-DIST-010,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+20261206,SD-ENUM-001,semdrift,clear,True,500,True,drift,"[""/status""]","[""/risk_score"", ""/status""]",[],"[""/risk_score""]",True,False,False,True,True,0.5,1.0
+20261206,SD-ENUM-002,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-ENUM-003,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-ENUM-004,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-ENUM-005,semdrift,clear,True,250,True,drift,"[""/status""]","[""/risk_score"", ""/status""]",[],"[""/risk_score""]",True,False,False,True,True,0.5,1.0
+20261206,SD-ENUM-006,semdrift,clear,True,500,True,drift,"[""/status""]","[""/status""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-ENUM-007,semdrift,subtle,True,5,False,no_drift,"[""/coupon_code""]",[],"[""/coupon_code""]",[],False,False,False,False,False,,0.0
+20261206,SD-ENUM-008,semdrift,subtle,True,17,False,no_drift,"[""/coupon_code""]",[],"[""/coupon_code""]",[],False,False,False,False,False,,0.0
+20261206,SD-ENUM-009,semdrift,observability_bound,True,500,False,no_drift,"[""/routing_bucket""]",[],"[""/routing_bucket""]",[],False,False,False,False,False,,0.0
+20261206,SD-ENUM-010,semdrift,observability_bound,True,500,False,no_drift,"[""/audit_bucket""]",[],"[""/audit_bucket""]",[],False,False,False,False,False,,0.0
+20261206,SD-INV-001,semdrift,clear,True,500,True,drift,"[""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax""]",True,False,False,True,True,0.3333333333333333,1.0
+20261206,SD-INV-002,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],"[""/prediction""]",True,False,False,True,True,0.6666666666666666,1.0
+20261206,SD-INV-003,semdrift,clear,True,500,True,drift,"[""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax""]",True,False,False,True,True,0.3333333333333333,1.0
+20261206,SD-INV-004,semdrift,clear,True,500,True,drift,"[""/tax""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/total""]",True,False,False,True,True,0.3333333333333333,1.0
+20261206,SD-INV-005,semdrift,clear,True,500,True,drift,"[""/tax""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/total""]",True,False,False,True,True,0.3333333333333333,1.0
+20261206,SD-INV-006,semdrift,clear,True,500,True,drift,"[""/lower_bound""]","[""/lower_bound"", ""/prediction""]",[],"[""/prediction""]",True,False,False,True,True,0.5,1.0
+20261206,SD-INV-007,semdrift,clear,True,500,True,drift,"[""/prediction""]","[""/prediction"", ""/upper_bound""]",[],"[""/upper_bound""]",True,False,False,True,True,0.5,1.0
+20261206,SD-INV-008,semdrift,subtle,True,5,False,no_drift,"[""/total""]",[],"[""/total""]",[],False,False,False,False,False,,0.0
+20261206,SD-INV-009,semdrift,clear,True,500,False,no_drift,"[""/latency_ms""]",[],"[""/latency_ms""]",[],False,False,False,False,False,,0.0
+20261206,SD-INV-010,semdrift,subtle,True,500,False,no_drift,"[""/updated_at""]",[],"[""/updated_at""]",[],False,False,False,False,False,,0.0
+20261206,SD-TIME-001,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-TIME-002,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-TIME-003,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-TIME-004,semdrift,clear,True,500,True,drift,"[""/updated_at""]","[""/created_at"", ""/updated_at""]",[],"[""/created_at""]",True,False,False,True,True,0.5,1.0
+20261206,SD-TIME-005,semdrift,clear,True,499,False,no_drift,"[""/created_at""]",[],"[""/created_at""]",[],False,False,False,False,False,,0.0
+20261206,SD-TIME-006,semdrift,subtle,True,487,False,no_drift,"[""/created_at""]",[],"[""/created_at""]",[],False,False,False,False,False,,0.0
+20261206,SD-TIME-007,semdrift,subtle,True,500,False,no_drift,"[""/created_at"", ""/updated_at""]",[],"[""/created_at"", ""/updated_at""]",[],False,False,False,False,False,,0.0
+20261206,SD-TIME-008,semdrift,subtle,True,500,False,no_drift,"[""/created_at"", ""/updated_at""]",[],"[""/created_at"", ""/updated_at""]",[],False,False,False,False,False,,0.0
+20261206,SD-TIME-009,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-TIME-010,semdrift,clear,True,500,True,drift,"[""/created_at"", ""/updated_at""]","[""/created_at"", ""/updated_at""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-UNIT-001,semdrift,clear,True,500,True,drift,"[""/subtotal"", ""/tax"", ""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-UNIT-002,semdrift,clear,True,500,True,drift,"[""/latency_ms""]","[""/latency_ms""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-UNIT-003,semdrift,clear,True,500,True,drift,"[""/subtotal"", ""/tax"", ""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-UNIT-004,semdrift,clear,True,500,True,drift,"[""/latency_ms""]","[""/latency_ms""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-UNIT-005,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/prediction"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-UNIT-006,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/prediction"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-UNIT-007,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-UNIT-008,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+20261206,SD-UNIT-009,semdrift,subtle,True,500,False,no_drift,"[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax"", ""/total""]",[],False,False,False,False,False,,0.0
+20261206,SD-UNIT-010,semdrift,subtle,True,500,False,no_drift,"[""/latency_ms""]",[],"[""/latency_ms""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-DIST-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-003,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-004,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-006,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-008,permissive,clear,True,482,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-009,permissive,subtle,True,7,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-005,permissive,clear,True,250,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-007,permissive,subtle,True,7,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-008,permissive,subtle,True,23,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-009,permissive,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-010,permissive,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-008,permissive,subtle,True,7,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-009,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-005,permissive,clear,True,499,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-006,permissive,subtle,True,494,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-007,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-008,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-009,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-010,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-008,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-009,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-003,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-004,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-006,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-007,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-008,strict,clear,True,482,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-009,strict,subtle,True,7,True,drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-005,strict,clear,True,250,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-006,strict,clear,True,500,True,drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-007,strict,subtle,True,7,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-008,strict,subtle,True,23,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-009,strict,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-ENUM-010,strict,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-005,strict,clear,True,500,True,drift,,,,,,,,,,,
+7835697123482957907,SD-INV-006,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-007,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-008,strict,subtle,True,7,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-009,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-INV-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-001,strict,clear,True,500,True,drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-002,strict,clear,True,500,True,drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-005,strict,clear,True,499,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-006,strict,subtle,True,494,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-007,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-008,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-009,strict,clear,True,500,True,drift,,,,,,,,,,,
+7835697123482957907,SD-TIME-010,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-006,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-007,strict,clear,True,500,True,drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-008,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-009,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-UNIT-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7835697123482957907,SD-DIST-001,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-DIST-002,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-DIST-003,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-DIST-004,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-DIST-005,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+7835697123482957907,SD-DIST-006,semdrift,subtle,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+7835697123482957907,SD-DIST-007,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+7835697123482957907,SD-DIST-008,semdrift,clear,True,482,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+7835697123482957907,SD-DIST-009,semdrift,subtle,True,7,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-DIST-010,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-ENUM-001,semdrift,clear,True,500,True,drift,"[""/status""]","[""/risk_score"", ""/status""]",[],"[""/risk_score""]",True,False,False,True,True,0.5,1.0
+7835697123482957907,SD-ENUM-002,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-ENUM-003,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-ENUM-004,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-ENUM-005,semdrift,clear,True,250,True,drift,"[""/status""]","[""/risk_score"", ""/status""]",[],"[""/risk_score""]",True,False,False,True,True,0.5,1.0
+7835697123482957907,SD-ENUM-006,semdrift,clear,True,500,True,drift,"[""/status""]","[""/status""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-ENUM-007,semdrift,subtle,True,7,False,no_drift,"[""/coupon_code""]",[],"[""/coupon_code""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-ENUM-008,semdrift,subtle,True,23,False,no_drift,"[""/coupon_code""]",[],"[""/coupon_code""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-ENUM-009,semdrift,observability_bound,True,500,False,no_drift,"[""/routing_bucket""]",[],"[""/routing_bucket""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-ENUM-010,semdrift,observability_bound,True,500,False,no_drift,"[""/audit_bucket""]",[],"[""/audit_bucket""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-INV-001,semdrift,clear,True,500,True,drift,"[""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax""]",True,False,False,True,True,0.3333333333333333,1.0
+7835697123482957907,SD-INV-002,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],"[""/prediction""]",True,False,False,True,True,0.6666666666666666,1.0
+7835697123482957907,SD-INV-003,semdrift,clear,True,500,True,drift,"[""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax""]",True,False,False,True,True,0.3333333333333333,1.0
+7835697123482957907,SD-INV-004,semdrift,clear,True,500,True,drift,"[""/tax""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/total""]",True,False,False,True,True,0.3333333333333333,1.0
+7835697123482957907,SD-INV-005,semdrift,clear,True,500,True,drift,"[""/tax""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/total""]",True,False,False,True,True,0.3333333333333333,1.0
+7835697123482957907,SD-INV-006,semdrift,clear,True,500,True,drift,"[""/lower_bound""]","[""/lower_bound"", ""/prediction""]",[],"[""/prediction""]",True,False,False,True,True,0.5,1.0
+7835697123482957907,SD-INV-007,semdrift,clear,True,500,True,drift,"[""/prediction""]","[""/prediction"", ""/upper_bound""]",[],"[""/upper_bound""]",True,False,False,True,True,0.5,1.0
+7835697123482957907,SD-INV-008,semdrift,subtle,True,7,False,no_drift,"[""/total""]",[],"[""/total""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-INV-009,semdrift,clear,True,500,False,no_drift,"[""/latency_ms""]",[],"[""/latency_ms""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-INV-010,semdrift,subtle,True,500,False,no_drift,"[""/updated_at""]",[],"[""/updated_at""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-TIME-001,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-TIME-002,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-TIME-003,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-TIME-004,semdrift,clear,True,500,True,drift,"[""/updated_at""]","[""/created_at"", ""/updated_at""]",[],"[""/created_at""]",True,False,False,True,True,0.5,1.0
+7835697123482957907,SD-TIME-005,semdrift,clear,True,499,False,no_drift,"[""/created_at""]",[],"[""/created_at""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-TIME-006,semdrift,subtle,True,494,False,no_drift,"[""/created_at""]",[],"[""/created_at""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-TIME-007,semdrift,subtle,True,500,False,no_drift,"[""/created_at"", ""/updated_at""]",[],"[""/created_at"", ""/updated_at""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-TIME-008,semdrift,subtle,True,500,False,no_drift,"[""/created_at"", ""/updated_at""]",[],"[""/created_at"", ""/updated_at""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-TIME-009,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-TIME-010,semdrift,clear,True,500,True,drift,"[""/created_at"", ""/updated_at""]","[""/created_at"", ""/updated_at""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-UNIT-001,semdrift,clear,True,500,True,drift,"[""/subtotal"", ""/tax"", ""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-UNIT-002,semdrift,clear,True,500,True,drift,"[""/latency_ms""]","[""/latency_ms""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-UNIT-003,semdrift,clear,True,500,True,drift,"[""/subtotal"", ""/tax"", ""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-UNIT-004,semdrift,clear,True,500,True,drift,"[""/latency_ms""]","[""/latency_ms""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-UNIT-005,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/prediction"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-UNIT-006,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/prediction"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-UNIT-007,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-UNIT-008,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+7835697123482957907,SD-UNIT-009,semdrift,subtle,True,500,False,no_drift,"[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax"", ""/total""]",[],False,False,False,False,False,,0.0
+7835697123482957907,SD-UNIT-010,semdrift,subtle,True,500,False,no_drift,"[""/latency_ms""]",[],"[""/latency_ms""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-DIST-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-003,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-004,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-006,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-008,permissive,clear,True,483,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-009,permissive,subtle,True,14,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-005,permissive,clear,True,250,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-007,permissive,subtle,True,14,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-008,permissive,subtle,True,25,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-009,permissive,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-010,permissive,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-008,permissive,subtle,True,14,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-009,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-006,permissive,subtle,True,494,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-007,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-008,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-009,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-010,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-008,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-009,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-003,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-004,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-006,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-007,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-008,strict,clear,True,483,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-009,strict,subtle,True,14,True,drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-005,strict,clear,True,250,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-006,strict,clear,True,500,True,drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-007,strict,subtle,True,14,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-008,strict,subtle,True,25,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-009,strict,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-ENUM-010,strict,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-005,strict,clear,True,500,True,drift,,,,,,,,,,,
+7837949960370253796,SD-INV-006,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-007,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-008,strict,subtle,True,14,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-009,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-INV-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-001,strict,clear,True,500,True,drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-002,strict,clear,True,500,True,drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-006,strict,subtle,True,494,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-007,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-008,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-009,strict,clear,True,500,True,drift,,,,,,,,,,,
+7837949960370253796,SD-TIME-010,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-006,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-007,strict,clear,True,500,True,drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-008,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-009,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-UNIT-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+7837949960370253796,SD-DIST-001,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-DIST-002,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-DIST-003,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-DIST-004,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-DIST-005,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+7837949960370253796,SD-DIST-006,semdrift,subtle,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+7837949960370253796,SD-DIST-007,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+7837949960370253796,SD-DIST-008,semdrift,clear,True,483,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+7837949960370253796,SD-DIST-009,semdrift,subtle,True,14,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-DIST-010,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-ENUM-001,semdrift,clear,True,500,True,drift,"[""/status""]","[""/risk_score"", ""/status""]",[],"[""/risk_score""]",True,False,False,True,True,0.5,1.0
+7837949960370253796,SD-ENUM-002,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-ENUM-003,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-ENUM-004,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-ENUM-005,semdrift,clear,True,250,True,drift,"[""/status""]","[""/risk_score"", ""/status""]",[],"[""/risk_score""]",True,False,False,True,True,0.5,1.0
+7837949960370253796,SD-ENUM-006,semdrift,clear,True,500,True,drift,"[""/status""]","[""/status""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-ENUM-007,semdrift,subtle,True,14,False,no_drift,"[""/coupon_code""]",[],"[""/coupon_code""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-ENUM-008,semdrift,subtle,True,25,False,no_drift,"[""/coupon_code""]",[],"[""/coupon_code""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-ENUM-009,semdrift,observability_bound,True,500,False,no_drift,"[""/routing_bucket""]",[],"[""/routing_bucket""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-ENUM-010,semdrift,observability_bound,True,500,False,no_drift,"[""/audit_bucket""]",[],"[""/audit_bucket""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-INV-001,semdrift,clear,True,500,True,drift,"[""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax""]",True,False,False,True,True,0.3333333333333333,1.0
+7837949960370253796,SD-INV-002,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],"[""/prediction""]",True,False,False,True,True,0.6666666666666666,1.0
+7837949960370253796,SD-INV-003,semdrift,clear,True,500,True,drift,"[""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax""]",True,False,False,True,True,0.3333333333333333,1.0
+7837949960370253796,SD-INV-004,semdrift,clear,True,500,True,drift,"[""/tax""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/total""]",True,False,False,True,True,0.3333333333333333,1.0
+7837949960370253796,SD-INV-005,semdrift,clear,True,500,True,drift,"[""/tax""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/total""]",True,False,False,True,True,0.3333333333333333,1.0
+7837949960370253796,SD-INV-006,semdrift,clear,True,500,True,drift,"[""/lower_bound""]","[""/lower_bound"", ""/prediction""]",[],"[""/prediction""]",True,False,False,True,True,0.5,1.0
+7837949960370253796,SD-INV-007,semdrift,clear,True,500,True,drift,"[""/prediction""]","[""/prediction"", ""/upper_bound""]",[],"[""/upper_bound""]",True,False,False,True,True,0.5,1.0
+7837949960370253796,SD-INV-008,semdrift,subtle,True,14,False,no_drift,"[""/total""]",[],"[""/total""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-INV-009,semdrift,clear,True,500,False,no_drift,"[""/latency_ms""]",[],"[""/latency_ms""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-INV-010,semdrift,subtle,True,500,False,no_drift,"[""/updated_at""]",[],"[""/updated_at""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-TIME-001,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-TIME-002,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-TIME-003,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-TIME-004,semdrift,clear,True,500,True,drift,"[""/updated_at""]","[""/created_at"", ""/updated_at""]",[],"[""/created_at""]",True,False,False,True,True,0.5,1.0
+7837949960370253796,SD-TIME-005,semdrift,clear,True,500,False,no_drift,"[""/created_at""]",[],"[""/created_at""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-TIME-006,semdrift,subtle,True,494,False,no_drift,"[""/created_at""]",[],"[""/created_at""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-TIME-007,semdrift,subtle,True,500,False,no_drift,"[""/created_at"", ""/updated_at""]",[],"[""/created_at"", ""/updated_at""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-TIME-008,semdrift,subtle,True,500,False,no_drift,"[""/created_at"", ""/updated_at""]",[],"[""/created_at"", ""/updated_at""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-TIME-009,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-TIME-010,semdrift,clear,True,500,True,drift,"[""/created_at"", ""/updated_at""]","[""/created_at"", ""/updated_at""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-UNIT-001,semdrift,clear,True,500,True,drift,"[""/subtotal"", ""/tax"", ""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-UNIT-002,semdrift,clear,True,500,True,drift,"[""/latency_ms""]","[""/latency_ms""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-UNIT-003,semdrift,clear,True,500,True,drift,"[""/subtotal"", ""/tax"", ""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-UNIT-004,semdrift,clear,True,500,True,drift,"[""/latency_ms""]","[""/latency_ms""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-UNIT-005,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/prediction"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-UNIT-006,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/prediction"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-UNIT-007,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-UNIT-008,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+7837949960370253796,SD-UNIT-009,semdrift,subtle,True,500,False,no_drift,"[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax"", ""/total""]",[],False,False,False,False,False,,0.0
+7837949960370253796,SD-UNIT-010,semdrift,subtle,True,500,False,no_drift,"[""/latency_ms""]",[],"[""/latency_ms""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-DIST-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-003,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-004,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-006,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-008,permissive,clear,True,480,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-009,permissive,subtle,True,9,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-005,permissive,clear,True,250,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-007,permissive,subtle,True,9,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-008,permissive,subtle,True,21,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-009,permissive,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-010,permissive,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-008,permissive,subtle,True,9,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-009,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-006,permissive,subtle,True,496,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-007,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-008,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-009,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-010,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-008,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-009,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-003,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-004,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-006,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-007,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-008,strict,clear,True,480,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-009,strict,subtle,True,9,True,drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-005,strict,clear,True,250,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-006,strict,clear,True,500,True,drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-007,strict,subtle,True,9,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-008,strict,subtle,True,21,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-009,strict,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-ENUM-010,strict,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-005,strict,clear,True,500,True,drift,,,,,,,,,,,
+3793187274002290557,SD-INV-006,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-007,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-008,strict,subtle,True,9,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-009,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-INV-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-001,strict,clear,True,500,True,drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-002,strict,clear,True,500,True,drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-006,strict,subtle,True,496,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-007,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-008,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-009,strict,clear,True,500,True,drift,,,,,,,,,,,
+3793187274002290557,SD-TIME-010,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-006,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-007,strict,clear,True,500,True,drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-008,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-009,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-UNIT-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+3793187274002290557,SD-DIST-001,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-DIST-002,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-DIST-003,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-DIST-004,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-DIST-005,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+3793187274002290557,SD-DIST-006,semdrift,subtle,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+3793187274002290557,SD-DIST-007,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+3793187274002290557,SD-DIST-008,semdrift,clear,True,480,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+3793187274002290557,SD-DIST-009,semdrift,subtle,True,9,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-DIST-010,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-ENUM-001,semdrift,clear,True,500,True,drift,"[""/status""]","[""/risk_score"", ""/status""]",[],"[""/risk_score""]",True,False,False,True,True,0.5,1.0
+3793187274002290557,SD-ENUM-002,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-ENUM-003,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-ENUM-004,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-ENUM-005,semdrift,clear,True,250,True,drift,"[""/status""]","[""/risk_score"", ""/status""]",[],"[""/risk_score""]",True,False,False,True,True,0.5,1.0
+3793187274002290557,SD-ENUM-006,semdrift,clear,True,500,True,drift,"[""/status""]","[""/status""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-ENUM-007,semdrift,subtle,True,9,False,no_drift,"[""/coupon_code""]",[],"[""/coupon_code""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-ENUM-008,semdrift,subtle,True,21,False,no_drift,"[""/coupon_code""]",[],"[""/coupon_code""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-ENUM-009,semdrift,observability_bound,True,500,False,no_drift,"[""/routing_bucket""]",[],"[""/routing_bucket""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-ENUM-010,semdrift,observability_bound,True,500,False,no_drift,"[""/audit_bucket""]",[],"[""/audit_bucket""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-INV-001,semdrift,clear,True,500,True,drift,"[""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax""]",True,False,False,True,True,0.3333333333333333,1.0
+3793187274002290557,SD-INV-002,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],"[""/prediction""]",True,False,False,True,True,0.6666666666666666,1.0
+3793187274002290557,SD-INV-003,semdrift,clear,True,500,True,drift,"[""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax""]",True,False,False,True,True,0.3333333333333333,1.0
+3793187274002290557,SD-INV-004,semdrift,clear,True,500,True,drift,"[""/tax""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/total""]",True,False,False,True,True,0.3333333333333333,1.0
+3793187274002290557,SD-INV-005,semdrift,clear,True,500,True,drift,"[""/tax""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/total""]",True,False,False,True,True,0.3333333333333333,1.0
+3793187274002290557,SD-INV-006,semdrift,clear,True,500,True,drift,"[""/lower_bound""]","[""/lower_bound"", ""/prediction""]",[],"[""/prediction""]",True,False,False,True,True,0.5,1.0
+3793187274002290557,SD-INV-007,semdrift,clear,True,500,True,drift,"[""/prediction""]","[""/prediction"", ""/upper_bound""]",[],"[""/upper_bound""]",True,False,False,True,True,0.5,1.0
+3793187274002290557,SD-INV-008,semdrift,subtle,True,9,False,no_drift,"[""/total""]",[],"[""/total""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-INV-009,semdrift,clear,True,500,False,no_drift,"[""/latency_ms""]",[],"[""/latency_ms""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-INV-010,semdrift,subtle,True,500,False,no_drift,"[""/updated_at""]",[],"[""/updated_at""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-TIME-001,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-TIME-002,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-TIME-003,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-TIME-004,semdrift,clear,True,500,True,drift,"[""/updated_at""]","[""/created_at"", ""/updated_at""]",[],"[""/created_at""]",True,False,False,True,True,0.5,1.0
+3793187274002290557,SD-TIME-005,semdrift,clear,True,500,False,no_drift,"[""/created_at""]",[],"[""/created_at""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-TIME-006,semdrift,subtle,True,496,False,no_drift,"[""/created_at""]",[],"[""/created_at""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-TIME-007,semdrift,subtle,True,500,False,no_drift,"[""/created_at"", ""/updated_at""]",[],"[""/created_at"", ""/updated_at""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-TIME-008,semdrift,subtle,True,500,False,no_drift,"[""/created_at"", ""/updated_at""]",[],"[""/created_at"", ""/updated_at""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-TIME-009,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-TIME-010,semdrift,clear,True,500,True,drift,"[""/created_at"", ""/updated_at""]","[""/created_at"", ""/updated_at""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-UNIT-001,semdrift,clear,True,500,True,drift,"[""/subtotal"", ""/tax"", ""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-UNIT-002,semdrift,clear,True,500,True,drift,"[""/latency_ms""]","[""/latency_ms""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-UNIT-003,semdrift,clear,True,500,True,drift,"[""/subtotal"", ""/tax"", ""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-UNIT-004,semdrift,clear,True,500,True,drift,"[""/latency_ms""]","[""/latency_ms""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-UNIT-005,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/prediction"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-UNIT-006,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/prediction"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-UNIT-007,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-UNIT-008,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+3793187274002290557,SD-UNIT-009,semdrift,subtle,True,500,False,no_drift,"[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax"", ""/total""]",[],False,False,False,False,False,,0.0
+3793187274002290557,SD-UNIT-010,semdrift,subtle,True,500,False,no_drift,"[""/latency_ms""]",[],"[""/latency_ms""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-DIST-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-003,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-004,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-006,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-008,permissive,clear,True,482,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-009,permissive,subtle,True,10,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-005,permissive,clear,True,250,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-007,permissive,subtle,True,10,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-008,permissive,subtle,True,30,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-009,permissive,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-010,permissive,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-008,permissive,subtle,True,10,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-009,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-006,permissive,subtle,True,494,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-007,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-008,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-009,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-010,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-001,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-002,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-003,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-004,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-005,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-006,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-007,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-008,permissive,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-009,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-010,permissive,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-003,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-004,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-006,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-007,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-008,strict,clear,True,482,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-009,strict,subtle,True,10,True,drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-005,strict,clear,True,250,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-006,strict,clear,True,500,True,drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-007,strict,subtle,True,10,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-008,strict,subtle,True,30,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-009,strict,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-ENUM-010,strict,observability_bound,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-005,strict,clear,True,500,True,drift,,,,,,,,,,,
+6608867555626306183,SD-INV-006,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-007,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-008,strict,subtle,True,10,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-009,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-INV-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-001,strict,clear,True,500,True,drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-002,strict,clear,True,500,True,drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-006,strict,subtle,True,494,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-007,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-008,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-009,strict,clear,True,500,True,drift,,,,,,,,,,,
+6608867555626306183,SD-TIME-010,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-001,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-002,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-003,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-004,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-005,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-006,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-007,strict,clear,True,500,True,drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-008,strict,clear,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-009,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-UNIT-010,strict,subtle,True,500,False,no_drift,,,,,,,,,,,
+6608867555626306183,SD-DIST-001,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-DIST-002,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-DIST-003,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-DIST-004,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-DIST-005,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+6608867555626306183,SD-DIST-006,semdrift,subtle,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+6608867555626306183,SD-DIST-007,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+6608867555626306183,SD-DIST-008,semdrift,clear,True,482,True,drift,"[""/risk_score""]","[""/risk_score"", ""/status""]",[],"[""/status""]",True,False,False,True,True,0.5,1.0
+6608867555626306183,SD-DIST-009,semdrift,subtle,True,10,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-DIST-010,semdrift,subtle,True,500,False,no_drift,"[""/risk_score""]",[],"[""/risk_score""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-ENUM-001,semdrift,clear,True,500,True,drift,"[""/status""]","[""/risk_score"", ""/status""]",[],"[""/risk_score""]",True,False,False,True,True,0.5,1.0
+6608867555626306183,SD-ENUM-002,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-ENUM-003,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-ENUM-004,semdrift,clear,True,500,True,drift,"[""/coupon_code""]","[""/coupon_code""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-ENUM-005,semdrift,clear,True,250,True,drift,"[""/status""]","[""/risk_score"", ""/status""]",[],"[""/risk_score""]",True,False,False,True,True,0.5,1.0
+6608867555626306183,SD-ENUM-006,semdrift,clear,True,500,True,drift,"[""/status""]","[""/status""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-ENUM-007,semdrift,subtle,True,10,False,no_drift,"[""/coupon_code""]",[],"[""/coupon_code""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-ENUM-008,semdrift,subtle,True,30,False,no_drift,"[""/coupon_code""]",[],"[""/coupon_code""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-ENUM-009,semdrift,observability_bound,True,500,False,no_drift,"[""/routing_bucket""]",[],"[""/routing_bucket""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-ENUM-010,semdrift,observability_bound,True,500,False,no_drift,"[""/audit_bucket""]",[],"[""/audit_bucket""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-INV-001,semdrift,clear,True,500,True,drift,"[""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax""]",True,False,False,True,True,0.3333333333333333,1.0
+6608867555626306183,SD-INV-002,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],"[""/prediction""]",True,False,False,True,True,0.6666666666666666,1.0
+6608867555626306183,SD-INV-003,semdrift,clear,True,500,True,drift,"[""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax""]",True,False,False,True,True,0.3333333333333333,1.0
+6608867555626306183,SD-INV-004,semdrift,clear,True,500,True,drift,"[""/tax""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/total""]",True,False,False,True,True,0.3333333333333333,1.0
+6608867555626306183,SD-INV-005,semdrift,clear,True,500,True,drift,"[""/tax""]","[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/total""]",True,False,False,True,True,0.3333333333333333,1.0
+6608867555626306183,SD-INV-006,semdrift,clear,True,500,True,drift,"[""/lower_bound""]","[""/lower_bound"", ""/prediction""]",[],"[""/prediction""]",True,False,False,True,True,0.5,1.0
+6608867555626306183,SD-INV-007,semdrift,clear,True,500,True,drift,"[""/prediction""]","[""/prediction"", ""/upper_bound""]",[],"[""/upper_bound""]",True,False,False,True,True,0.5,1.0
+6608867555626306183,SD-INV-008,semdrift,subtle,True,10,False,no_drift,"[""/total""]",[],"[""/total""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-INV-009,semdrift,clear,True,500,False,no_drift,"[""/latency_ms""]",[],"[""/latency_ms""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-INV-010,semdrift,subtle,True,500,False,no_drift,"[""/updated_at""]",[],"[""/updated_at""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-TIME-001,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-TIME-002,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-TIME-003,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-TIME-004,semdrift,clear,True,500,True,drift,"[""/updated_at""]","[""/created_at"", ""/updated_at""]",[],"[""/created_at""]",True,False,False,True,True,0.5,1.0
+6608867555626306183,SD-TIME-005,semdrift,clear,True,500,False,no_drift,"[""/created_at""]",[],"[""/created_at""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-TIME-006,semdrift,subtle,True,494,False,no_drift,"[""/created_at""]",[],"[""/created_at""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-TIME-007,semdrift,subtle,True,500,False,no_drift,"[""/created_at"", ""/updated_at""]",[],"[""/created_at"", ""/updated_at""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-TIME-008,semdrift,subtle,True,500,False,no_drift,"[""/created_at"", ""/updated_at""]",[],"[""/created_at"", ""/updated_at""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-TIME-009,semdrift,clear,True,500,True,drift,"[""/created_at""]","[""/created_at""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-TIME-010,semdrift,clear,True,500,True,drift,"[""/created_at"", ""/updated_at""]","[""/created_at"", ""/updated_at""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-UNIT-001,semdrift,clear,True,500,True,drift,"[""/subtotal"", ""/tax"", ""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-UNIT-002,semdrift,clear,True,500,True,drift,"[""/latency_ms""]","[""/latency_ms""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-UNIT-003,semdrift,clear,True,500,True,drift,"[""/subtotal"", ""/tax"", ""/total""]","[""/subtotal"", ""/tax"", ""/total""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-UNIT-004,semdrift,clear,True,500,True,drift,"[""/latency_ms""]","[""/latency_ms""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-UNIT-005,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/prediction"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-UNIT-006,semdrift,clear,True,500,True,drift,"[""/lower_bound"", ""/prediction"", ""/upper_bound""]","[""/lower_bound"", ""/prediction"", ""/upper_bound""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-UNIT-007,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-UNIT-008,semdrift,clear,True,500,True,drift,"[""/risk_score""]","[""/risk_score""]",[],[],True,True,True,True,True,1.0,1.0
+6608867555626306183,SD-UNIT-009,semdrift,subtle,True,500,False,no_drift,"[""/subtotal"", ""/tax"", ""/total""]",[],"[""/subtotal"", ""/tax"", ""/total""]",[],False,False,False,False,False,,0.0
+6608867555626306183,SD-UNIT-010,semdrift,subtle,True,500,False,no_drift,"[""/latency_ms""]",[],"[""/latency_ms""]",[],False,False,False,False,False,,0.0

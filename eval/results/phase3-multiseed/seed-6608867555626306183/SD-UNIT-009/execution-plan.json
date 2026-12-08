@@ -1,0 +1,25 @@
+{
+  "version": "0.1",
+  "target": {
+    "service": "order-kotlin",
+    "operation_id": "getOrder",
+    "response_status": 200
+  },
+  "mutations": [
+    {
+      "op": "scale",
+      "path": "/subtotal",
+      "factor": 1.02
+    },
+    {
+      "op": "scale",
+      "path": "/tax",
+      "factor": 1.02
+    },
+    {
+      "op": "scale",
+      "path": "/total",
+      "factor": 1.02
+    }
+  ]
+}

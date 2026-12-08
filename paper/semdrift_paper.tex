@@ -1,4 +1,6 @@
 % Select the legacy Times encoding before IEEEtran initializes fonts in Tectonic.
+\newif\ifanonymous
+\anonymousfalse
 \RequirePackage[T1]{fontenc}
 \documentclass[conference]{IEEEtran}
 \usepackage{amsmath}
@@ -18,8 +20,14 @@
 
 \title{SemDrift: A Polyglot Semantic Contract Drift\\
 Benchmark and CI Detector}
+\ifanonymous
+\author{\IEEEauthorblockN{Anonymous submission}}
+\hypersetup{pdfauthor={},pdfsubject={},pdfkeywords={}}
+\else
 \author{\IEEEauthorblockN{Dip Pansuriya}
 \IEEEauthorblockA{SemDrift project}}
+\hypersetup{pdfauthor={Dip Pansuriya}}
+\fi
 
 \begin{document}
 \maketitle
@@ -30,16 +38,17 @@ silently violating assumptions across polyglot services. \tool{} combines a
 baseline-learned semantic drift detector with a live HTTP fault-injection
 benchmark spanning Kotlin, Python/PyTorch, and TypeScript. Its fifty scenarios
 cover five categories, including subtle changes and explicit observability
-bounds. A pseudonymizing capture proxy feeds numeric, categorical, temporal,
-conditional, and cross-field checks; a packaged CLI and GitHub Action expose
-severity-ranked reports. At 500 samples per boundary, recorded benchmark F1 is
-0.795, versus 0.246 for Strict OpenAPI and 0.000 for Permissive OpenAPI.
-Each detector alerts on 0/20 benign seed pairs, with a pointwise 95\% Wilson
+bounds. Label-isolated capture feeds statistical, conditional, and cross-field
+checks; a CLI and GitHub Action expose severity-ranked reports.
+At 500 samples per boundary, five positive workload seeds yield recall
+$0.660\pm0.000$ and F1 $0.795\pm0.000$ (mean $\pm$ sample standard
+deviation), versus F1 0.246 for Strict OpenAPI and 0.000 for Permissive
+OpenAPI. Every seed detects 32/34 clear but only 1/14 subtle faults.
+Each detector alerts on 0/20 shared benign seed pairs, with a pointwise 95\% Wilson
 interval of 0--16.11\%, not evidence of zero population false-positive rate.
 The median run-level proxy-chain overhead p50 is 1.72\,ms on the local shared
-host. Detection of 32/34 clear but only 1/14 subtle faults motivates further
-sensitivity research, while strict-only detections support combining schema
-and statistical checks.
+host. The persistent subtle-fault gap motivates sensitivity research,
+while strict-only detections support combining schema and statistical checks.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -57,28 +66,20 @@ assertions help when supplied. The remaining problem is not that schema
 validation is intrinsically ineffective: it is that an unchanged schema may
 omit a downstream semantic obligation.
 
-Consider the recorded monetary-scale scenario \texttt{SD-UNIT-001}. A Kotlin
-order producer supplies financial fields to a Python/PyTorch predictor; a
-TypeScript gateway orchestrates those calls and returns a quote. The
-scenario's runtime plan multiplies \texttt{subtotal}, \texttt{tax}, and
-\texttt{total} by 0.01, changing cents to dollars without changing the
-consumer's unit assumption. Baseline subtotals are in the thousands of
-cents; a 3176-cent subtotal becomes 31.76, a $100\times$ scale reduction.
-The first captured candidate contains:
+In \texttt{SD-UNIT-001}, a Kotlin producer's monetary fields are multiplied
+by 0.01 before reaching a Python/PyTorch predictor and TypeScript gateway.
+The consumer still assumes cents; the first captured candidate contains:
 \begin{quote}
 \small\ttfamily
 \{"subtotal":31.76, "tax":2.22,\\
 \hspace*{1em}"total":33.98\}
 \end{quote}
-The corresponding recorded prediction is \texttt{1.3592}. These are actual
-candidate-trace values, not a paired comparison between different order IDs.
-All monetary fields remain numbers, the accounting identity still holds,
-and the response status is 200. Neither frozen schema baseline rejects this
-run; \tool{} detects and localizes it. The benchmark independently checks that
-the altered order reaches the predictor and that the resulting prediction
-reaches the gateway response. The example demonstrates silent propagation
-through a deterministic synthetic model, not harm measured in a production
-ML system.
+Its recorded prediction is \texttt{1.3592}. Numeric types, the accounting
+identity, and HTTP 200 remain intact; both schema baselines pass.
+\tool{} detects the scale shift. Independent assertions verify that the
+altered order reaches the predictor and its prediction reaches the gateway.
+These are actual synthetic trace values, not measured production harm or
+a comparison of unmatched order IDs.
 
 We use \emph{semantic contract drift} for a change that violates an intended
 consumer interpretation despite remaining valid under the permissive wire
@@ -87,12 +88,12 @@ violation. A legitimate business change can move a distribution, and a
 meaning-changing transformation can preserve the entire observable law.
 Separating these cases is necessary for an honest benchmark.
 
-\tool{} contributes an executable, labeled polyglot testbed; a label-isolated
-runtime capture and comparison pipeline; and a recorded comparison with two
-schema-validation strata. The contribution integrates established statistical
-methods into a reproducible engineering benchmark and inline CI diagnostic.
-Recorded misses and uncertainty support sensitivity research and transparent
-comparison on the released artifact.
+\tool{} contributes (1) a live polyglot semantic-fault benchmark,
+(2) label-isolated profiling with independently checked propagation, and
+(3) difficulty strata that separate observable drift from an explicit
+observability limit. The statistical tests are established methods;
+the contribution is their auditable integration and evaluation, not a new
+test statistic or an assertion of semantic correctness.
 
 \section{Semantic Drift Taxonomy and Benchmark}
 \label{sec:taxonomy}
@@ -104,16 +105,12 @@ strata comprise 34 clear, 14 subtle, and two observability-bound scenarios
 across 24 mechanism families. Thus, fifty scenarios are not fifty independent
 production failure mechanisms.
 
-Unit/scale faults alter monetary, latency, or prediction scales. Temporal
-faults include representation changes and valid RFC~3339~\cite{rfc3339}
-timestamps truncated to midnight or reordered so that an update precedes
-creation. The latter cases show why date-time validity does not establish
-temporal semantics. Distribution/range cases include variance changes and
-sparse contamination; enum/nullability cases include sentinel changes and
-status swaps. Cross-field cases disrupt accounting, intervals, or
-relationships between nested outputs. The recorded execution plans define
-the actual transformations; example labels are not inferred from detector
-success.
+Cases include monetary/latency scaling, variance changes, sparse contamination,
+sentinel/status swaps, and accounting/interval violations.
+Valid RFC~3339~\cite{rfc3339} timestamps can be truncated or reordered,
+showing why date-time validity alone does not establish temporal semantics.
+Execution plans define transformations; labels are not inferred from
+detector success.
 
 Every scenario passes the permissive schema; seven have changed payloads
 rejected by the strict schema. This stratification avoids defining all
@@ -121,22 +118,24 @@ statistical detections as failures of a carefully specified contract.
 Sparse mutations use deterministic selection, rather than retrying until
 exposure or detection occurs. Exposure is measured separately from alerts.
 
-\subsection{Deterministic, variable workloads}
-The reference system comprises \texttt{order-kotlin}, \texttt{ml-python},
-and \texttt{gateway-ts}. The gateway fetches an order, forwards it to the
-predictor, and aggregates the response. Docker Compose deploys the services
-and inline capture proxies. Seeded generation produces variable monetary
-amounts, latency features, risk scores, and timestamps while preserving
-baseline relationships. Latency inside an order is a synthetic feature,
-distinct from measured proxy latency.
+\subsection{Controlled, variable workloads}
+Docker Compose deploys \texttt{order-kotlin}, \texttt{ml-python},
+\texttt{gateway-ts}, and inline proxies. Seeded generation varies amounts,
+risk scores, and timestamps while preserving baseline relationships.
+The order's latency field is synthetic, distinct from measured proxy latency.
 
-The positive experiment uses seed 20261206, order IDs 1--500 for the baseline,
-and 501--1000 for each candidate. Risk and approval status are correlated;
-baseline accounting and temporal ordering are consistent. A fixed
-CPU PyTorch calculation makes downstream effects repeatable without
-training noise or an externally downloaded model. A separate set of twenty
-derived seeds supplies benign baseline/candidate pairs. The recorded manifest
-fixes seeds, configurations, source hashes, and image identities.
+The original positive seed is 20261206, with IDs 1--500 for the baseline
+and 501--1000 for candidates. Risk and approval are correlated.
+A fixed CPU PyTorch calculation makes propagation repeatable without training
+noise. Twenty separate derived seeds supply benign pairs; manifests record
+seeds, configuration, source hashes, and image identities.
+Control is necessary for ground truth: one known write-set is perturbed at
+one boundary while paired unmutated requests check the same workload IDs.
+Independent assertions verify the injected payload and its downstream
+propagation. This isolates the intervention and its intended violation
+without exposing evaluator labels to the detector. It supports attribution
+within this testbed, not claims about production incident prevalence or
+unique causal diagnosis from statistical findings alone.
 
 \subsection{An explicit observability limit}
 A balanced \texttt{APPROVED}/\texttt{DECLINED} swap can evade marginal category
@@ -147,12 +146,10 @@ contract. Under the ideal independent-uniform hash-draw population model,
 swapping either preserves the observable joint law. An unpaired black-box
 detector then has no additional power beyond its false-alarm rate.
 
-This is not a theorem about a fixed finite hash lookup table, nor a claim
-that finite samples have identical counts. Chance alerts remain possible.
-Paired identities, source mappings, or an external routing oracle provide
-information outside the bound. The reference app does not execute physical
-routing or audit-policy side effects; these cases expose an idealized
-information limit rather than demonstrate such operational damage.
+Finite samples can still alert by chance; this is not a theorem about
+a fixed hash table. Paired identities, source mappings, or external oracles
+provide information outside the bound. The app does not execute physical
+routing/audit side effects: these cases expose an idealized information limit.
 
 \section{SemDrift Architecture and CI Integration}
 \label{sec:architecture}
@@ -197,20 +194,13 @@ feed the engine; only the selected boundary is mutated in a fault run.}
 \end{figure}
 
 \subsection{Live injection and capture}
-The evaluator compiles one declarative scenario into a label-free runtime
-mutation plan. The TypeScript proxy applies it inline to the designated HTTP
-response before downstream consumption. Normal capture uses no mutation.
-The independent replay oracle checks live behavior but never supplies
-synthetic replacements for detector inputs.
-
-Captured JSONL envelopes identify a service/operation boundary and response
-status. Default-deny field projection and experiment-scoped HMAC
-pseudonyms constrain retained data. Fault IDs, oracle labels, seed
-identities, paired controls, and mutation plans do not enter the profiler or
-scorer. Baseline and candidate traces use the same capture policy. The
-earlier twelve-fault live verification recorded detection and localization
-of all twelve cases and checked downstream request equality; it is
-development regression evidence, not another held-out benchmark.
+The evaluator compiles a label-free mutation plan; the TypeScript proxy
+applies it to the designated response before downstream consumption.
+An independent replay oracle checks live behavior, never replacing captured
+detector inputs. JSONL identifies the service/operation and response status.
+Default-deny projection and experiment-scoped HMAC pseudonyms constrain
+retention. Fault IDs, labels, seeds, paired controls, and plans never enter
+profiling/scoring. Baseline and candidate capture policies are identical.
 
 \subsection{Baseline-only profiles and statistical comparisons}
 The Python engine infers numeric distributions, presence/null/empty rates,
@@ -236,39 +226,35 @@ one-sample Dvoretzky--Kiefer--Wolfowitz bounds~\cite{massart1990}; it is
 \emph{not} an exact two-sample KS $p$-value. The profile stores the
 calibration method rather than silently switching numerical algorithms.
 
-The frozen policy uses Holm adjustment~\cite{holm1979} within each boundary
-at $\alpha=0.01$. Numeric findings additionally require $D\geq0.15$ and
+The frozen policy uses Holm adjustment~\cite{holm1979} at $\alpha=0.01$
+over all $M_b$ tests generated for one boundary $b$, including scalar,
+conditional, categorical, and invariant checks before effect filtering.
+Each report records $M_b$. At $N=500$ in the original run, the order,
+prediction, and gateway families contain 73--76, 26, and 125--128 tests,
+respectively, across the seventy candidate populations.
+Numeric findings additionally require $D\geq0.15$ and
 normalized Wasserstein distance at least 0.20. Rate changes require 0.10;
 invariant violation rates require 0.05. Conditional numeric-by-enum checks
 require baseline association $\eta^2\geq0.10$ and adequate group support,
 with a minimum of fifty observations per group. These conditions constrain
 power at small sample sizes. Holm adjustment alone does not correct
-baseline-driven hypothesis selection or establish deployment-wide error
-control across correlated boundaries.
+baseline-driven hypothesis selection. No global three-boundary FWER
+guarantee is claimed; any-boundary alerting is an empirical decision rule.
 
-Conditional profiles can expose status/risk swaps that preserve marginals.
-They do not infer arbitrary business rules, latent meanings, or semantics of
-unsupported structures. The output is a versioned JSON report containing
-checks, effects, adjusted evidence, diagnostics, and severity-ranked
-findings. Insufficient support is explicit rather than a silent clean pass.
+Reports contain checks, effects, adjusted evidence, and severity-ranked
+findings. Insufficient support is explicit. Conditional checks can expose
+status/risk swaps, but do not infer arbitrary business rules or latent meanings.
 
 \subsection{Packaging and CI behavior}
-The distribution is \texttt{semdrift-contracts}, retaining the
-\texttt{semdrift} Python import and command. The composite
-\texttt{action.yml} installs its bundled engine, fits a baseline profile,
-scores one boundary, and prints bounded Markdown plus a GitHub job summary.
-Its default gate blocks high-severity findings; medium-only findings remain
-visible. Invalid or inconclusive inputs fail. JSON/Markdown paths, status,
-and exit code are exposed as outputs. It does not automatically post a PR
-comment or require a write token.
+The CLI and composite \texttt{action.yml} fit/score one boundary and emit
+JSON and bounded Markdown. The Action writes a job summary; it does not
+automatically post PR comments. Its default gate blocks high findings;
+the CLI default also blocks medium findings. Invalid/inconclusive inputs
+exit 2, never a clean pass.
 
-Packaging verification recorded 28 engine/Action/evaluation tests and
-24 catalog/replay/plan tests passing, including local execution of the
-comparison shell step read from \texttt{action.yml}. Wheel/source builds,
-fresh-environment installation, metadata validation, and source-distribution
-rebuilding passed. The subsequent release workflow also ran these tests on
-GitHub and published through PyPI Trusted Publishing. It did not run the live
-benchmark or independently invoke the full composite Action.
+Packaging checks cover installation, report generation, and local execution
+of the Action's comparison step. Hosted release checks test packaging, not
+the live benchmark or an independent full composite-Action invocation.
 The benchmark below counts any detected drift, including medium findings;
 its scores must not be interpreted as measured performance of the
 subsequently packaged high-only CI gate.
@@ -280,6 +266,9 @@ All quantitative evaluation tables come from \artifact{}, specifically
 \path{metrics.csv}, \path{fpr.csv}, and \path{latency-summary.csv}.
 Counts and case-level interpretations are cross-checked against
 \path{decisions.csv}, the manifest, and saved traces/plans.
+The accompanying \path{PROVENANCE.md} pins archival identity and CSV
+SHA-256 hashes; Section~\ref{sec:availability} explains the execution-source
+limitations.
 Precision/recall/F1 use three decimals; latency and percentage intervals
 use two. No thresholds were retuned for these results.
 
@@ -348,71 +337,87 @@ of 1.000 for the alerting detectors depends on this artificial fault
 prevalence and the small benign sample; it is not an operational precision
 guarantee.
 
+At $N=500$, \tool{} detects 32/34 clear faults but only
+1/14 subtle faults, and neither bound case; all detections have
+target-boundary path overlap, not necessarily exact field-set localization.
+Its observable-only recall is
+33/48 (68.75\%); the primary table intentionally retains the bound cases.
+Per-category results remain in \path{metrics.csv}.
+
+In \texttt{SD-DIST-009}, five of 500 target responses have risk set to 1.5:
+Strict alerts, \tool{} does not. Conversely, monetary scaling passes both
+schemas but triggers \tool{}. Downstream rejections are correlated
+propagation, not independent faults. These results motivate complementarity,
+not an unmeasured combined CI-gate performance claim.
+
+\subsection{Localization and subtle-fault sensitivity}
+\label{sec:localization}
+Post-hoc $L_{\mathrm{boundary}}$ requires a finding at the injected
+service/operation. $L_{\mathrm{exact}}$ requires equality between the
+union of finding paths there and the injection write-set; thus
+$L_{\mathrm{field}}=L_{\mathrm{exact}}$ for boundary-qualified fields.
+Separate coverage permits extra paths. Denominators are exposed faults;
+these labels never enter scoring.
+
 \begin{table}[t]
 \centering
-\caption{Per-category P/R/F1 at $N=500$. Each category has ten exposed
-faults and reuses the same twenty benign controls.}
-\label{tab:category}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llrrr}
+\caption{Localization and complementarity, original seed, $N=500$.
+Contextual supersets use detected faults as their denominator.}
+\label{tab:localization}
+\small
+\begin{tabular}{lr}
 \toprule
-Category & Detector & P & R & F1\\
+Outcome & Count\\
 \midrule
-% metric: 500,permissive,unit_scale
-Unit/scale & Permissive & -- & 0.000 & 0.000\\
-% metric: 500,strict,unit_scale
- & Strict & 1.000 & 0.100 & 0.182\\
-% metric: 500,semdrift,unit_scale
- & SemDrift & 1.000 & 0.800 & 0.889\\
-\midrule
-% metric: 500,permissive,temporal_format
-Temporal/format & Permissive & -- & 0.000 & 0.000\\
-% metric: 500,strict,temporal_format
- & Strict & 1.000 & 0.300 & 0.462\\
-% metric: 500,semdrift,temporal_format
- & SemDrift & 1.000 & 0.600 & 0.750\\
-\midrule
-% metric: 500,permissive,distribution_range
-Distribution/range & Permissive & -- & 0.000 & 0.000\\
-% metric: 500,strict,distribution_range
- & Strict & 1.000 & 0.100 & 0.182\\
-% metric: 500,semdrift,distribution_range
- & SemDrift & 1.000 & 0.600 & 0.750\\
-\midrule
-% metric: 500,permissive,enum_nullability
-Enum/nullability & Permissive & -- & 0.000 & 0.000\\
-% metric: 500,strict,enum_nullability
- & Strict & 1.000 & 0.100 & 0.182\\
-% metric: 500,semdrift,enum_nullability
- & SemDrift & 1.000 & 0.600 & 0.750\\
-\midrule
-% metric: 500,permissive,cross_field_invariant
-Cross-field & Permissive & -- & 0.000 & 0.000\\
-% metric: 500,strict,cross_field_invariant
- & Strict & 1.000 & 0.100 & 0.182\\
-% metric: 500,semdrift,cross_field_invariant
- & SemDrift & 1.000 & 0.700 & 0.824\\
+Any-boundary and target-boundary alert & 33/50\\
+All mutated paths covered at target & 33/50\\
+Exact field-set equality ($L_{\mathrm{exact}}$) & 19/50\\
+Additional coupled contextual paths & 14/33\\
+SemDrift only / both / Strict only & 27 / 6 / 1\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:category} exposes unequal sensitivity across categories.
-At $N=500$, \tool{} detects and localizes 32/34 clear faults but only
-1/14 subtle faults, and neither bound case. Its observable-only recall is
-33/48 (68.75\%); the primary table intentionally retains the bound cases.
-The subtle-fault gap is a research opportunity rather than a reason to
-remove hard examples or retrospectively tune thresholds.
+All 33 detections cover every mutated path at the exact boundary.
+Fourteen also flag relational context: a status swap flags both status and
+risk. These need not be incorrect explanations; equality measures write-set
+specificity, not unique causality. \path{localization.csv} and its detail
+export retain all-$N$ rates and missing/extra paths.
 
-The methods are complementary. In \texttt{SD-DIST-009}, the plan sparsely
-sets risk to 1.5. Five of 500 target responses changed; strict validation
-alerts, while \tool{} does not. Rejections at downstream boundaries are
-correlated propagation, not additional independent faults. Conversely,
-the monetary-scale case in Section~\ref{sec:introduction} passes both
-schemas but triggers \tool{}. Strict bounds can therefore enforce rare,
-known violations while statistical profiles flag broader distributional
-and relational changes. We do not report an unmeasured combined CI-gate
-performance result.
+The fourteen subtle faults comprise five small numeric changes, three
+time shifts/truncations, four sparse changes, risk-score rounding, and
+replacement of positive update delay by zero. In the original seed, only rounding
+(\texttt{SD-DIST-006}) alerts. Twelve misses have no effect-passing
+target-path check; the variance-contraction case has effect-passing checks
+but no Holm-significant one. This describes saved checks, not a
+counterfactual claim that changing one threshold would suffice.
+
+The seven strict catches are \texttt{SD-UNIT-007} and
+\texttt{SD-DIST-009} (maximum 1), \texttt{SD-TIME-001},
+\texttt{SD-TIME-002}, and \texttt{SD-TIME-009} (date-time format),
+\texttt{SD-ENUM-006} (status enum), and \texttt{SD-INV-005}
+(minimum 0). Saved-payload revalidation reconciles their exact constraints
+and rejection counts; only \texttt{SD-DIST-009} is strict-only.
+
+\subsection{Five-seed positive replication}
+\label{sec:replication}
+Four fresh positive seeds, predeclared and disjoint from original/benign
+seeds, each use a live 500-record baseline and fifty inline fault captures.
+The original positive run and twenty benign controls are reused; there
+are not one hundred new negatives. Configuration and scoring-core/catalog/
+service sources are hash-checked. Dispersion is sample standard deviation
+($\mathrm{ddof}=1$) and observed min/max, not confidence intervals.
+Related fault families and shared controls remain dependent.
+All fifty faults are exposed in every seed. Recall is $0.660\pm0.000$
+(range 0.660--0.660) and F1 is $0.795\pm0.000$ (0.795--0.795).
+The same 33 faults alert in all five runs: 32/34 clear, 1/14 subtle,
+and 0/2 bound cases. Boundary localization and full-path coverage are
+33/50 in every seed, with exact field-set equality 19/50.
+Distinct numerical/time baseline populations confirm that these are not
+replayed copies. Zero observed decision dispersion within this generator
+does not imply zero uncertainty or production generalization.
+Per-seed, stratum, and per-fault stability exports accompany
+\path{multiseed-summary.csv}.
 
 \subsection{Benign alert rates and latency}
 \begin{table}[t]
@@ -451,54 +456,48 @@ $N$ & Delta p50 & Delta p95 & Fit & Score\\
 \end{tabular}
 \end{table}
 
-Each detector alerts on 0/20 benign pairs at each $N$
-(Table~\ref{tab:benign-latency}). The two-sided 95\% Wilson
-interval~\cite{wilson1927} is 0--16.11\%, so this result does not establish
-population FPR$=0$. Intervals are pointwise, not simultaneous across
-detectors or sizes. Since each size reuses prefixes of the same captured
-populations, the three rows are not sixty independent benign trials.
-Schema-valid benign generation also favors the static baselines by design.
+Each detector alerts on 0/20 original benign pairs at each $N$.
+The pointwise 95\% Wilson interval~\cite{wilson1927}, 0--16.11\%,
+does not establish zero population FPR or simultaneous coverage.
+Nested prefixes do not create sixty independent trials; schema-valid
+controls favor static baselines by construction.
 
-The measured proxy quantity is the paired client latency difference for the
-entire three-proxy chain, not exclusive CPU overhead of a single proxy.
-Direct/proxied ordering alternates per request; negative deltas are retained
-and no warmup samples are discarded. At $N=500$, the median of run-level
-delta p50 values is 1.72\,ms and of p95 values is 3.26\,ms. These are not
-pooled request quantiles. The corresponding engine fit and score times are
-58.17 and 38.15\,ms across the three boundaries, excluding trace decoding
-and report serialization. Prefix timings do not measure independently
-executed end-to-end CI jobs at each $N$.
+Table~\ref{tab:benign-latency} measures the entire three-proxy chain.
+Direct/proxied ordering alternates; negative deltas are retained without
+warmup removal. The 1.72/3.26\,ms values are medians of run-level
+paired-delta p50/p95 values, not pooled quantiles. Engine times exclude
+trace decoding and serialization. These original shared-host timings are
+not independent end-to-end CI measurements or new replication timings.
 
 \section{Related Work}
 \label{sec:related}
-\emph{API and contract testing.}
-OpenAPI and JSON Schema express explicit wire constraints; bounds, enums,
-and formats can encode known semantic requirements~\cite{openapi,jsonschema}.
-Pact checks consumer-driven contracts specified through executable
-examples~\cite{pact}. Schemathesis generates property-based API tests from
-API descriptions~\cite{schemathesis}, while oasdiff analyzes changes between
-OpenAPI specifications~\cite{oasdiff}. These approaches test declared
-constraints or examples, or changes to the specification itself, rather than
-learning a semantic profile from baseline response populations. Authored
-contracts can enforce units and cross-field obligations when those
-requirements are supplied. \tool{} complements them by inspecting observed
-numeric, temporal, and conditional relationships when the declared schema
-is unchanged; its statistical findings remain evidence requiring
-interpretation, not proofs of business correctness.
+\emph{Capabilities and scope.}
+OpenAPI/JSON Schema bounds, enums, patterns, and \texttt{multipleOf}
+can encode supplied semantic requirements~\cite{openapi,jsonschema};
+our strict baseline is not the strongest possible authored contract.
+Pact verifies consumer-driven examples~\cite{pact}; Schemathesis
+generates schema-driven property-based API tests~\cite{schemathesis}.
+Both can detect additional faults when supplied the relevant obligations.
+Oasdiff compares specifications, not unchanged-specification response
+populations~\cite{oasdiff}.
 
-\emph{Data quality and ML drift.}
-Deequ supports scalable data-quality verification and constraint
-suggestion~\cite{schelter2018}; TensorFlow Data Validation (TFDV) analyzes
-ML data, including schema inference and training/serving
-skew~\cite{polyzotis2019}. Great Expectations provides declarative
-expectations and validation workflows over data batches~\cite{gx}.
-These systems already address semantic properties beyond wire types.
-Their primary abstraction is datasets and data/ML pipelines, whereas
-\tool{} couples live polyglot HTTP boundaries to inline fault injection,
-label-isolated capture, and a trace-based CI gate. This is a distinction
-in integration and evaluation scope, not an assertion that those tools
-are offline-only or cannot be adapted to service traffic. Evaluating them
-on the released traces is a natural next comparison.
+TFDV provides schema inference and ML data skew/drift
+validation~\cite{polyzotis2019}; Deequ provides scalable constraint
+verification and suggestion~\cite{schelter2018}; Great Expectations
+provides declarative data expectations and validation~\cite{gx}.
+They already check meaning beyond wire types. Their data/ML-pipeline
+abstraction differs from our coupled HTTP injection, capture, and CI
+workflow; this does not imply they are offline-only or cannot analyze
+service traces. No empirical superiority over these tools is established.
+
+The three-part contribution is therefore (1) an executable polyglot
+semantic-fault benchmark with downstream propagation checks, (2) isolation
+of evaluator labels and paired controls from learned profiles, and
+(3) difficulty/observability strata exposing both power limitations and
+information absent from unpaired traffic. This is a benchmark and
+integration contribution, not a claim that statistical drift detection or
+semantic data validation is new. Direct comparisons with the above tools
+and richer authored contracts remain future experiments.
 
 \emph{Microservice benchmarks.}
 DeathStarBench characterizes end-to-end microservice workloads and
@@ -515,67 +514,77 @@ microservice performance or failure-diagnosis benchmarks.
 \label{sec:validity}
 \subsection{Validity boundaries}
 \emph{Construct and external validity.}
-The workloads, model, and semantic obligations are synthetic. Related
-mechanism families, one previously used positive seed, and development
-exposure to the initial faults limit generalization. Neither real incident
-coverage nor prevalence is established. The fourteen subtle cases expose
-low sensitivity, including sparse and low-magnitude effects. The evaluated
-contribution is the executable polyglot benchmark and inline CI diagnostic.
-Comparisons against learned tabular drift detectors and richer hand-authored
-contracts remain future work.
+Synthetic workloads, related mechanisms, and prior exposure to the original
+seed/faults limit generalization. Four new seeds vary instances, not the
+generator, mechanisms, or application. Neither production incident coverage
+nor prevalence is established. The subtle cases expose low sensitivity;
+learned tabular baselines and richer authored contracts remain unevaluated.
 
 \emph{Statistical validity.}
-The nested-prefix sweep is correlated; twenty seeds provide limited
-precision. Independence is a modeling assumption for the seeded generator,
-not evidence about production traffic. Baseline selection of invariants
-and conditional hypotheses, correlated boundaries, and effect thresholds
-limit formal interpretation of adjusted evidence. Held-out calibration,
-more independent workloads, and explicit studies of benign semantic
-evolution are needed before operational FPR guarantees.
+Nested prefixes and reused negatives are dependent; twenty benign trials
+provide limited precision. Seed independence is a generator assumption,
+not production evidence. Learned hypothesis selection and correlated
+boundaries limit formal error-control claims. Held-out calibration and
+benign semantic evolution need separate study.
 
 \emph{Measurement validity.}
-The environment record places services/proxies in a four-vCPU Linux ARM64
-Docker VM and the statistical engine in a host Python process on shared
-macOS hardware. Scheduling is sequential, without CPU pinning or warmup
-removal. Neither latency under production concurrency nor hosted runner
-latency has been measured. Source/image provenance improves auditability
-but does not promise bit-for-bit reproducible timing or fully locked
-transitive environments.
+Original services/proxies used a four-vCPU Linux ARM64 Docker VM and a
+host Python engine on shared macOS hardware, without pinning or warmup
+removal. Neither production concurrency nor hosted-runner latency is
+measured. Source/image provenance is not bit-for-bit timing reproducibility
+or a fully locked transitive environment.
 
 \emph{Privacy.}
-The capture policy is \textbf{pseudonymization, not universal anonymity}.
-Exact synthetic numeric/time features and known enums remain visible;
-profiles retain statistical samples and category labels. Tokenization may
-suppress or introduce string-format evidence. The reported results apply
-to this capture policy and cannot justify collecting arbitrary production
-payloads without separate data-governance controls.
+Capture is \textbf{pseudonymization, not universal anonymity}.
+Numeric/time values and known enums remain visible; profiles retain samples.
+Tokenization can change format evidence. These results do not authorize
+collecting arbitrary production payloads without governance controls.
 
 \subsection{Availability and reproducibility status}
-The source repository includes Apache-2.0 licensing, \texttt{CITATION.cff},
-Compose services, fifty YAML scenarios, JSONL traces, profiles/reports, and
-CSV/JSON results. The frozen Phase~3 record is under \artifact{} with
-source and artifact checksums. The current detector implementation and
-thresholds match that experiment; subsequent packaging changes the
-distribution name from the recorded \texttt{semdrift-engine} to
-\texttt{semdrift-contracts}, not the measured scoring policy.
+\label{sec:availability}
+The artifact includes Apache-2.0 licensing, Compose services, fifty YAML
+scenarios, JSONL traces, profiles/reports, and CSV/JSON results.
+The original record is under \artifact{};
+\path{PROVENANCE.md} pins SHA-256 checksums for \path{metrics.csv},
+\path{fpr.csv}, \path{latency-summary.csv}, and \path{decisions.csv}.
+\ifanonymous
+The identifying archival commit is withheld in this review version.
+\else
+The first archival commit is \texttt{70a1e75e}\allowbreak\texttt{a16a4469};
+its full SHA is in the provenance record.
+\fi
+It is not the execution revision, which was not recorded: only 55/66
+recorded source hashes match that commit; six source files differ and five
+generated metadata files are absent. Hashes do not reconstruct missing
+source bytes. Replication manifests record the working-tree source hashes,
+configuration, dependencies, and image identities; a dirty checkout's HEAD
+alone is not claimed as its exact execution revision. Replication tables
+and per-fault stability are under \path{eval/results/phase3-multiseed/}.
 
-The public repository is
-\url{https://github.com/DipPansuriya/semdrift}.
-Its README gives local installation, quickstart, Action, and benchmark
-commands. The distribution \texttt{semdrift-contracts} version 0.1.0 is published on
-PyPI. The tagged software release is archived at
+\ifanonymous
+Identifying repository/package links, DOI, citation metadata, and activity-log
+details are withheld for double-anonymous review. The anonymous PDF does
+not by itself anonymize the separate source archive or its Git history.
+\else
+The repository, \url{https://github.com/DipPansuriya/semdrift},
+documents installation and reproduction. PyPI distributes
+\texttt{semdrift-contracts} 0.1.0; the software DOI is
 \url{https://doi.org/10.5281/zenodo.24918729}.
-\texttt{CITATION.cff} on the default branch records this version-specific DOI.
-The archived tag predates DOI assignment; the citation and manuscript updates
-are subsequent commits, not a rewritten release. This DOI identifies the
-software, not a peer-reviewed paper.
+\texttt{CITATION.cff} records the DOI. Citation, analysis, and manuscript
+updates postdate the archived tag; the DOI is not a paper publication.
+\fi
 
 \subsection{AI-assistance disclosure}
-The author designed the study, validated the experimental results, and
-reviewed the code and manuscript. GitHub Copilot CLI assisted with taxonomy
-development, implementation, testing, benchmark execution, packaging, and
-manuscript drafting, as documented in \path{ai-usage.jsonl}. The author takes
-responsibility for the final code, results, citations, and manuscript.
+\ifanonymous
+An AI coding assistant supported implementation, testing, experiment
+execution, and manuscript drafting. Identifying activity-log details are
+withheld; the authors remain responsible for results, citations, and claims.
+\else
+GitHub Copilot CLI assisted with taxonomy development, implementation,
+testing, experiment execution, packaging, and manuscript drafting;
+\path{ai-usage.jsonl} records this assistance. The author remains responsible
+for the final code, results, citations, and manuscript.
+\fi
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

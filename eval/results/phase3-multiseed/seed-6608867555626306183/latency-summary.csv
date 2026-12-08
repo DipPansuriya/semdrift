@@ -1,0 +1,2 @@
+n,kind,runs,median_run_paired_delta_p50_ms,median_run_paired_delta_p95_ms,median_run_engine_fit_ms,median_run_engine_score_ms
+500,fault,50,2.3522709889221005,3.897556220908881,60.34233298851177,42.304937494918704

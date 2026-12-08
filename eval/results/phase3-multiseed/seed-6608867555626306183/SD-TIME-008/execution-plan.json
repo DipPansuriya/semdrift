@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "target": {
+    "service": "order-kotlin",
+    "operation_id": "getOrder",
+    "response_status": 200
+  },
+  "mutations": [
+    {
+      "op": "shift_timestamp",
+      "path": "/created_at",
+      "seconds": 86400
+    },
+    {
+      "op": "shift_timestamp",
+      "path": "/updated_at",
+      "seconds": 86400
+    }
+  ]
+}

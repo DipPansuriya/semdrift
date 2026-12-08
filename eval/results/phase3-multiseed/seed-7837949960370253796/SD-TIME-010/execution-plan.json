@@ -1,0 +1,22 @@
+{
+  "version": "0.1",
+  "target": {
+    "service": "order-kotlin",
+    "operation_id": "getOrder",
+    "response_status": 200
+  },
+  "mutations": [
+    {
+      "op": "reformat_timestamp",
+      "path": "/created_at",
+      "format": "fixed_offset",
+      "offset_minutes": 120
+    },
+    {
+      "op": "reformat_timestamp",
+      "path": "/updated_at",
+      "format": "fixed_offset",
+      "offset_minutes": 120
+    }
+  ]
+}

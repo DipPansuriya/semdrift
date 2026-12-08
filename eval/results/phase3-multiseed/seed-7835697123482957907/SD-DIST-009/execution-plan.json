@@ -1,0 +1,18 @@
+{
+  "version": "0.1",
+  "target": {
+    "service": "order-kotlin",
+    "operation_id": "getOrder",
+    "response_status": 200
+  },
+  "mutations": [
+    {
+      "op": "sampled_set",
+      "path": "/risk_score",
+      "value": 1.5,
+      "key": "/created_at",
+      "probability": 0.02,
+      "salt": 34
+    }
+  ]
+}
